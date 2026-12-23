@@ -13,12 +13,12 @@
   }
 
   const AUDIT_PREFILL_NOTES = {
-    remotes: "RemoteEvent Input Trust — validate client input, types, authority, and server-owned outcomes.",
-    cooldowns: "Rate Limiting, Range & Cleanup — add per-player throttles, distance checks, and player cleanup.",
-    datastore: "DataStore & Reward Integrity — review idempotent rewards, retries, validation, and save failure handling.",
-    strict: "AI-Generated Code Hotspots — stabilize --!strict types, nil guards, and wait() race conditions.",
-    leaks: "Connection & Loop Leaks — audit Heartbeat/.Touched connections, bounded loops, and cleanup paths.",
-    scale: "Multi-Player Latency & Mobile UX — profile replication, server load, and mobile interaction under load."
+    remotes: "RemoteEvent Input Trust: validate client args, types, and server-owned outcomes.",
+    cooldowns: "Rate Limiting, Range & Cleanup: per-player throttles, distance checks, PlayerRemoving cleanup.",
+    datastore: "DataStore & Reward Integrity: idempotent rewards, bounded retries, save-failure handling.",
+    strict: "AI-Generated Code Hotspots: --!strict types, nil guards, replace wait() race conditions.",
+    leaks: "Connection & Loop Leaks: check Heartbeat/.Touched connections, bounded loops, cleanup paths.",
+    scale: "Multi-Player Latency & Mobile UX: replication load, server hot paths, mobile controls under load."
   };
 
   /* Exact Before / After Luau rescue scripts */
@@ -831,6 +831,10 @@
         if (!optionExists) return;
         serviceEl.value = requestedService;
         serviceEl.dispatchEvent(new Event("change", { bubbles: true }));
+        const studioTab = document.getElementById("tab-studio");
+        if (studioTab && requestedService === "Codebase Security & Performance Audit" && studioTab.getAttribute("aria-selected") !== "true") {
+          showServiceTrack("studio", false);
+        }
       });
     });
   }
@@ -857,15 +861,39 @@
     const STUDIO_SERVICES = [
       "Full Game-Loop Architecture & Refactor",
       "Codebase Security & Performance Audit",
+      "Ongoing Maintenance & Retainer",
       "Ongoing Engineering Retainer"
     ];
     const QUICK_PRESETS = [40, 60, 100, 150, 350];
-    const STUDIO_PRESETS = [500, 1000, 2500];
+    const STUDIO_PRESETS = [150, 350, 500, 1000, 2500];
     let currentBrief = "";
-    let usdAutoDefaultedTo500 = false;
+    let usdUserTyped = false;
+    let lastAutoUsd = 100;
+
+    function defaultUsdForService(value) {
+      if (value === "Codebase Security & Performance Audit") return 150;
+      if (value === "Full Game-Loop Architecture & Refactor") return 350;
+      if (value === "Ongoing Maintenance & Retainer" || value === "Ongoing Engineering Retainer") return 250;
+      return null;
+    }
+
+    function applyServiceDefaultUsd(force) {
+      const def = defaultUsdForService(serviceEl.value);
+      if (def !== null) {
+        if (force || !usdUserTyped || Number(usdEl.value) < 150) {
+          usdEl.value = String(def);
+          lastAutoUsd = def;
+        }
+      } else if (!usdUserTyped && Number(usdEl.value) === lastAutoUsd && STUDIO_SERVICES.indexOf(serviceEl.value) === -1) {
+        usdEl.value = "100";
+        lastAutoUsd = 100;
+      }
+    }
 
     function applyAuditPrefill() {
       const matchedFlags = getAuditPrefillFlags(window.location.search);
+      const tipEl = document.getElementById("qb-audit-tip");
+      if (tipEl) tipEl.hidden = true;
       if (!matchedFlags.length || !notesEl) return;
 
       const noteLines = ["Self-audit findings to review:"];
@@ -873,12 +901,19 @@
         noteLines.push("- " + AUDIT_PREFILL_NOTES[key]);
       });
       notesEl.value = noteLines.join("\n");
+      usdUserTyped = false;
 
       if (matchedFlags.length >= 4) {
         serviceEl.value = "Codebase Security & Performance Audit";
         showServiceTrack("studio", false);
+        usdEl.value = "150";
+        lastAutoUsd = 150;
       } else {
         serviceEl.value = "Bug Fix & AI-Code Rescue";
+        showServiceTrack("indie", false);
+        usdEl.value = "100";
+        lastAutoUsd = 100;
+        if (tipEl) tipEl.hidden = false;
       }
       showToast("Loaded " + matchedFlags.length + " self-audit findings into your quote brief.", true);
     }
@@ -893,16 +928,6 @@
         btn.setAttribute("data-usd-preset", String(value));
         btn.textContent = "$" + value;
       });
-
-      if (isStudio && Number(usdEl.value) < 500) {
-        usdEl.value = "500";
-        usdAutoDefaultedTo500 = true;
-      } else if (!isStudio && usdAutoDefaultedTo500 && Number(usdEl.value) === 500) {
-        usdEl.value = "100";
-        usdAutoDefaultedTo500 = false;
-      } else if (!isStudio) {
-        usdAutoDefaultedTo500 = false;
-      }
     }
 
     function syncPresetActive(usdValue) {
@@ -954,21 +979,24 @@
 
     presetBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        usdAutoDefaultedTo500 = false;
+        usdUserTyped = true;
         usdEl.value = btn.getAttribute("data-usd-preset");
         updateQuote();
       });
     });
 
     function handleServiceChange() {
+      const tipEl = document.getElementById("qb-audit-tip");
+      if (tipEl) tipEl.hidden = true;
       syncServicePresets();
+      applyServiceDefaultUsd(false);
       updateQuote();
     }
 
     [serviceEl, usdEl, frameworkEl, timelineEl, notesEl].forEach(function (el) {
       if (!el) return;
       el.addEventListener("input", el === usdEl ? function () {
-        usdAutoDefaultedTo500 = false;
+        usdUserTyped = true;
         updateQuote();
       } : el === serviceEl ? handleServiceChange : updateQuote);
       el.addEventListener("change", el === serviceEl ? handleServiceChange : updateQuote);

@@ -5,38 +5,38 @@
     {
       key: "remotes",
       title: "RemoteEvent Input Trust",
-      why: "Exploiters can forge client arguments to deal arbitrary damage, grant rewards, skip costs, or affect another player's objects.",
-      fix: "Validate argument types and Instance classes on the server; check permissions and ownership; recompute damage, prices, and rewards from server state."
+      why: "Exploiters can fire remotes with their own arguments to give themselves damage, rewards, or items they never paid for.",
+      fix: "Check argument types and permissions on the server, and calculate damage, prices, and rewards from server data only."
     },
     {
       key: "cooldowns",
       title: "Rate Limiting, Range & Cleanup",
-      why: "Remote spam and impossible-range actions can bypass gameplay rules, while stale per-player entries retain memory after players leave.",
-      fix: "Add server-side os.clock() throttles, distance and alive-state guards, and Players.PlayerRemoving cleanup for every per-player table."
+      why: "Without cooldowns or range checks, exploiters can spam remotes from across the map. Leftover table entries leak memory after players leave.",
+      fix: "Add per-player os.clock() cooldowns, distance and alive checks, and clean player tables in Players.PlayerRemoving."
     },
     {
       key: "datastore",
       title: "DataStore & Reward Integrity",
-      why: "Duplicate callbacks or retries can pay twice, and unvalidated values or failed saves can corrupt progression and player purchases.",
-      fix: "Make reward transactions idempotent, validate values before writing, bound retries with backoff, and surface save failures for safe retry or reconciliation."
+      why: "Retries or duplicate callbacks can pay out twice, and bad values or failed saves can wipe or corrupt player data.",
+      fix: "Make rewards safe to run once per transaction, check values before saving, limit retries, and handle save failures cleanly."
     },
     {
       key: "strict",
       title: "AI-Generated Code Hotspots",
-      why: "Unchecked nil paths and timing races can break under real player timing, while loose types hide integration errors until production.",
-      fix: "Enable --!strict at the affected boundary, add explicit type and nil guards, and replace wait()-dependent reward logic with deterministic state transitions."
+      why: "AI-written Luau often indexes nil under real player timing or relies on wait() sleeps that race when two players act at once.",
+      fix: "Add nil guards and types with --!strict on shared modules, and replace wait() reward timing with direct state checks."
     },
     {
       key: "leaks",
       title: "Connection & Loop Leaks",
-      why: "Repeated Heartbeat or .Touched connections and unbounded tasks continue running after their owner is gone, causing duplicate effects and worsening lag.",
-      fix: "Store and Disconnect connections, cancel superseded tasks, bound loop iterations, and clean up on destruction, death, and player removal."
+      why: "Heartbeat or .Touched connections that never disconnect keep firing after tools or rounds end, stacking damage and lag.",
+      fix: "Store connections and call Disconnect, cancel old tasks, cap loop counts, and clean up on destroy, death, or player leave."
     },
     {
       key: "scale",
       title: "Multi-Player Latency & Mobile UX",
-      why: "High remote frequency, excess replication, and desktop-only interactions can turn a single-player success into multiplayer rubber-banding and unusable mobile controls.",
-      fix: "Profile a populated test server, batch noncritical replication, move expensive work off hot paths, and test touch targets and HUD behavior on mobile."
+      why: "Too many remotes and excess replication feel fine solo but cause rubber-banding in a full server and broken buttons on mobile.",
+      fix: "Profile a server with multiple players, cut down remote frequency and replication, and test touch sizes on mobile viewports."
     }
   ];
   const RESPONSE_LABELS = ["Protected", "Unsure / Partial", "Exposed / Missing"];
@@ -122,10 +122,10 @@
     const lines = [
       "# 5-Minute Roblox Exploit & Lag Self-Audit",
       "",
-      "Score: " + score + " / 12 — " + band.label,
+      "Score: " + score + " / 12 (" + band.label + ")",
       "Answered: " + answered + " / " + CHECKS.length,
       "",
-      "Self-diagnostic only; this is not a formal penetration test.",
+      "Self-check only, not a formal pentest.",
       "",
       "## Prioritized Findings"
     ];
@@ -135,7 +135,7 @@
     flagged.forEach(function (result) {
       lines.push(
         "",
-        "### " + result.title + " — " + RESPONSE_LABELS[result.score] + " (" + result.score + ")",
+        "### " + result.title + ": " + RESPONSE_LABELS[result.score] + " (" + result.score + ")",
         "- Why it breaks: " + result.why,
         "- First fix to apply: " + result.fix
       );
@@ -162,7 +162,7 @@
     if (!flagged.length) {
       const empty = document.createElement("li");
       empty.className = "audit-empty";
-      empty.textContent = "No flagged items yet. Select “Unsure / Partial” or “Exposed / Missing” on a check to add it here.";
+      empty.textContent = 'Nothing flagged yet. Pick "Unsure / Partial" or "Exposed / Missing" on a check to list it here.';
       findingsEl.appendChild(empty);
       return;
     }
@@ -223,7 +223,7 @@
     copyText(currentReport).then(function () {
       showToast("Audit report copied as Markdown.", true);
     }).catch(function () {
-      showToast("Clipboard unavailable — allow clipboard access and try again.", false);
+      showToast("Clipboard unavailable. Allow clipboard access and try again.", false);
     });
   });
   resetBtn.addEventListener("click", function () {

@@ -19,7 +19,7 @@ window.QUEUE_SHOWCASES = [
     tags: ["Commission", "Economy", "Raid Loop"],
     categories: ["Economy", "Combat & Events", "Backend"],
     summary:
-      "Commissioned economy-driven infiltration raid system built for structured gameplay loops and player rewards.",
+      "Commissioned infiltration raid loop with server-run objectives and economy rewards.",
     clientNote: null,
     architectureNotes: [
       "Server-owned raid state machine coordinates raid entry, active objective flow, completion, and reset phases.",
@@ -40,7 +40,7 @@ window.QUEUE_SHOWCASES = [
     tags: ["Commission", "Progression", "State System"],
     categories: ["Progression", "Combat & Events"],
     summary:
-      "Multi-stage transformation progression system transitioning from Base to Devil Trigger and Sin Devil Trigger states.",
+      "Multi-stage transformation system moving from Base to Devil Trigger and Sin Devil Trigger forms.",
     clientNote: null,
     architectureNotes: [
       "Explicit finite-state progression governs legal transitions across Base, Devil Trigger, and Sin Devil Trigger forms.",
@@ -61,7 +61,7 @@ window.QUEUE_SHOWCASES = [
     tags: ["Commission", "Missions", "Mobile UI"],
     categories: ["Progression", "Mobile UI"],
     summary:
-      "Multi-type quest commission featuring Recon, Delivery, and Bounty mission flows, built with mobile UI support.",
+      "Quest system with Recon, Delivery, and Bounty mission types, wired up for PC and mobile UI.",
     clientNote: null,
     architectureNotes: [
       "Unified mission runner handles distinct objective templates (Recon, Delivery, Bounty) through shared lifecycle hooks.",
@@ -82,7 +82,7 @@ window.QUEUE_SHOWCASES = [
     tags: ["Commission", "Progression", "Backend"],
     categories: ["Progression", "Backend"],
     summary:
-      "Updated commissioned progression architecture designed for structured player advancement and cleaner extensibility.",
+      "Revised progression system with tiered advancement split into clean config and server modules.",
     clientNote: null,
     architectureNotes: [
       "Refactored monolithic advancement logic into modular configuration and server service layers for easier maintenance.",
@@ -103,7 +103,7 @@ window.QUEUE_SHOWCASES = [
     tags: ["Commission", "Skill Tree", "UI Hookup"],
     categories: ["Progression", "Backend"],
     summary:
-      "Commissioned skill and stat tree system handling player upgrades, branching progression, and UI integration.",
+      "Skill and stat tree with branching upgrades, point costs, and server-checked unlocks.",
     clientNote: null,
     architectureNotes: [
       "Data-driven node graph defines prerequisites, branch links, point costs, and stat effects outside UI scripts.",
@@ -124,8 +124,8 @@ window.QUEUE_SHOWCASES = [
     tags: ["Commission", "Event System", "Scripting Only"],
     categories: ["Combat & Events", "Backend"],
     summary:
-      "Event scripting for a structured gauntlet battle flow (map provided by client).",
-    clientNote: "Map provided by client — scripting scope only.",
+      "Event scripting for a gauntlet battle flow: rounds, spawns, and match cleanup (map by client).",
+    clientNote: "Map provided by client; scripting scope only.",
     architectureNotes: [
       "Dedicated event controller sequences arena state, round/wave progression, and match teardown independently of map geometry.",
       "Server arbitrates participant registration, active combat eligibility, and victory/elimination transitions.",

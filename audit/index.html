@@ -36,8 +36,8 @@
       <nav class="top-nav" aria-label="Primary navigation">
         <a class="brand-mark" href="../index.html" aria-label="Queue homepage">
           <svg viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="14" fill="#121722" stroke="#232c3d" stroke-width="3"/>
-            <circle cx="30" cy="30" r="15" fill="none" stroke="#38bdf8" stroke-width="6"/>
+            <rect width="64" height="64" rx="8" fill="#121722" stroke="#232c3d" stroke-width="3"/>
+            <circle cx="30" cy="30" r="15" fill="none" stroke="#58a6ff" stroke-width="6"/>
             <path d="M37 37 L49 49" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/>
           </svg>
           <span>Queue</span>
@@ -51,7 +51,7 @@
 
       <div class="status"><span class="dot" aria-hidden="true"></span> Free &middot; Private &middot; Runs in Your Browser</div>
       <h1>5-Minute Roblox Exploit &amp; Lag Self-Audit</h1>
-      <p class="lead">Answer six practical checks for your current build. Get a live risk snapshot and a prioritized first-fix checklist you can copy or send to the Quote Builder.</p>
+      <p class="lead">Six checks for the build you're working on now. Get a risk score and an ordered fix list you can copy, or send straight to my quote builder.</p>
       <a class="audit-cta" href="../index.html">&larr; Back to Queue</a>
 
       <div class="proof-strip" aria-label="Audit details">
@@ -73,12 +73,12 @@
     <main id="main">
       <section aria-labelledby="checks-heading">
         <h2 id="checks-heading">Check Your Current Build</h2>
-        <p class="sub">Choose the closest answer for each area. “Unsure / Partial” is useful: unknown coverage is worth investigating too.</p>
+        <p class="sub">Pick the closest answer for each check. "Unsure / Partial" is fine: not knowing where remotes or saves are exposed is worth catching.</p>
 
         <form class="audit-form" id="audit-form">
           <fieldset class="card pad audit-check" data-audit-check="remotes" aria-describedby="remotes-hint">
             <legend><span class="audit-check-number">01</span> RemoteEvent Input Trust</legend>
-            <p id="remotes-hint">Does the server treat every client argument as untrusted and recompute damage, costs, rewards, and permissions itself?</p>
+            <p id="remotes-hint">Does the server check every remote argument's type and permission, and calculate damage, prices, and rewards itself instead of trusting the client?</p>
             <div class="audit-options">
               <label class="audit-option"><input type="radio" name="remotes" value="0" /><span><strong>Protected</strong> (0)</span></label>
               <label class="audit-option"><input type="radio" name="remotes" value="1" /><span><strong>Unsure / Partial</strong> (1)</span></label>
@@ -88,7 +88,7 @@
 
           <fieldset class="card pad audit-check" data-audit-check="cooldowns" aria-describedby="cooldowns-hint">
             <legend><span class="audit-check-number">02</span> Rate Limiting, Range &amp; Cleanup</legend>
-            <p id="cooldowns-hint">Are remotes throttled per player, checked for range and valid state, and cleaned from server tables when players leave?</p>
+            <p id="cooldowns-hint">Are your remotes rate-limited per player, checked for distance and alive state, and cleared out of tables when someone leaves?</p>
             <div class="audit-options">
               <label class="audit-option"><input type="radio" name="cooldowns" value="0" /><span><strong>Protected</strong> (0)</span></label>
               <label class="audit-option"><input type="radio" name="cooldowns" value="1" /><span><strong>Unsure / Partial</strong> (1)</span></label>
@@ -98,7 +98,7 @@
 
           <fieldset class="card pad audit-check" data-audit-check="datastore" aria-describedby="datastore-hint">
             <legend><span class="audit-check-number">03</span> DataStore &amp; Reward Integrity</legend>
-            <p id="datastore-hint">Are rewards and purchases server-validated and idempotent, with DataStore retries, save-failure handling, and suspicious-value rejection?</p>
+            <p id="datastore-hint">Can a reward or purchase be paid twice on a retry? Do DataStore saves handle failures and reject weird client values?</p>
             <div class="audit-options">
               <label class="audit-option"><input type="radio" name="datastore" value="0" /><span><strong>Protected</strong> (0)</span></label>
               <label class="audit-option"><input type="radio" name="datastore" value="1" /><span><strong>Unsure / Partial</strong> (1)</span></label>
@@ -108,7 +108,7 @@
 
           <fieldset class="card pad audit-check" data-audit-check="strict" aria-describedby="strict-hint">
             <legend><span class="audit-check-number">04</span> AI-Generated Code Hotspots</legend>
-            <p id="strict-hint">Have AI-assisted scripts been reviewed with <code>--!strict</code>, nil guards, typed boundaries, and replacement of fragile <code>wait()</code> races?</p>
+            <p id="strict-hint">Have you checked AI-written scripts for nil errors and <code>wait()</code> timing bugs, and typed the tricky parts with <code>--!strict</code>?</p>
             <div class="audit-options">
               <label class="audit-option"><input type="radio" name="strict" value="0" /><span><strong>Protected</strong> (0)</span></label>
               <label class="audit-option"><input type="radio" name="strict" value="1" /><span><strong>Unsure / Partial</strong> (1)</span></label>
@@ -118,7 +118,7 @@
 
           <fieldset class="card pad audit-check" data-audit-check="leaks" aria-describedby="leaks-hint">
             <legend><span class="audit-check-number">05</span> Connection &amp; Loop Leaks</legend>
-            <p id="leaks-hint">Are <code>Heartbeat</code>, <code>.Touched</code>, and other connections disconnected, loops bounded, and instances cleaned up when no longer needed?</p>
+            <p id="leaks-hint">Do you <code>Disconnect</code> old <code>Heartbeat</code> and <code>.Touched</code> connections and stop loops when a round ends or a tool is unequipped?</p>
             <div class="audit-options">
               <label class="audit-option"><input type="radio" name="leaks" value="0" /><span><strong>Protected</strong> (0)</span></label>
               <label class="audit-option"><input type="radio" name="leaks" value="1" /><span><strong>Unsure / Partial</strong> (1)</span></label>
@@ -128,7 +128,7 @@
 
           <fieldset class="card pad audit-check" data-audit-check="scale" aria-describedby="scale-hint">
             <legend><span class="audit-check-number">06</span> Multi-Player Latency &amp; Mobile UX</legend>
-            <p id="scale-hint">Has the real multiplayer build been profiled for server load, replication spikes, remote chatter, and responsive mobile controls?</p>
+            <p id="scale-hint">Have you profiled a real multiplayer server for lag and replication spikes, and tested the HUD on an actual phone screen size?</p>
             <div class="audit-options">
               <label class="audit-option"><input type="radio" name="scale" value="0" /><span><strong>Protected</strong> (0)</span></label>
               <label class="audit-option"><input type="radio" name="scale" value="1" /><span><strong>Unsure / Partial</strong> (1)</span></label>
@@ -150,11 +150,11 @@
           </div>
         </div>
         <div class="audit-meter" id="audit-meter" role="progressbar" aria-label="Audit score out of 12" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><span class="audit-meter-fill" id="audit-meter-fill"></span></div>
-        <p class="audit-disclaimer">This is a self-diagnostic based only on your answers, not a formal pentest or a guarantee that a build is secure.</p>
+        <p class="audit-disclaimer">This score is only based on your answers. It's a self-check, not a formal pentest or a guarantee that your game can't be exploited.</p>
 
-        <h3 class="audit-findings-heading">Prioritized First-Fix Checklist</h3>
+        <h3 class="audit-findings-heading">First Fixes to Tackle</h3>
         <ol class="audit-checklist" id="audit-findings">
-          <li class="audit-empty">No flagged items yet. Select “Unsure / Partial” or “Exposed / Missing” on a check to add it here.</li>
+          <li class="audit-empty">Nothing flagged yet. Pick "Unsure / Partial" or "Exposed / Missing" on a check to list it here.</li>
         </ol>
 
         <div class="audit-actions">
@@ -162,6 +162,7 @@
           <a class="btn btn-primary" id="audit-send" href="../?from=audit&amp;flags=#contact">Send Findings to Quote Builder &rarr;</a>
           <button type="button" class="btn" id="audit-reset">Reset Audit</button>
         </div>
+        <p class="audit-disclaimer">Want me to check it for you? Full codebase audits start at $150. Single-script fixes start at $40 under Quick Sprints.</p>
         <noscript><p class="audit-disclaimer">Enable JavaScript to calculate your score and build a report. No information is sent to a server.</p></noscript>
       </section>
     </main>
