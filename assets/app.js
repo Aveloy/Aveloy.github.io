@@ -2,6 +2,24 @@
   "use strict";
 
   const DISCORD_HANDLE = "ave01";
+  const AUDIT_FLAG_KEYS = ["remotes", "cooldowns", "datastore", "strict", "leaks", "scale"];
+  function getAuditPrefillFlags(search) {
+    const params = new URLSearchParams(search);
+    if (params.get("from") !== "audit") return [];
+    const requestedFlags = (params.get("flags") || "").split(",");
+    return AUDIT_FLAG_KEYS.filter(function (key) {
+      return requestedFlags.indexOf(key) !== -1;
+    });
+  }
+
+  const AUDIT_PREFILL_NOTES = {
+    remotes: "RemoteEvent Input Trust — validate client input, types, authority, and server-owned outcomes.",
+    cooldowns: "Rate Limiting, Range & Cleanup — add per-player throttles, distance checks, and player cleanup.",
+    datastore: "DataStore & Reward Integrity — review idempotent rewards, retries, validation, and save failure handling.",
+    strict: "AI-Generated Code Hotspots — stabilize --!strict types, nil guards, and wait() race conditions.",
+    leaks: "Connection & Loop Leaks — audit Heartbeat/.Touched connections, bounded loops, and cleanup paths.",
+    scale: "Multi-Player Latency & Mobile UX — profile replication, server load, and mobile interaction under load."
+  };
 
   /* Exact Before / After Luau rescue scripts */
   const BEFORE_LUAU = [
@@ -772,6 +790,51 @@
     selectCallout(1);
   }
 
+  function showServiceTrack(trackName, focusTab) {
+    const tabs = Array.prototype.slice.call(document.querySelectorAll(".service-tab[role='tab']"));
+    tabs.forEach(function (tab) {
+      const selected = tab.id === "tab-" + trackName;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      const panel = document.getElementById(tab.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !selected;
+      if (selected && focusTab) tab.focus();
+    });
+  }
+
+  function initServiceTracks() {
+    const tabs = Array.prototype.slice.call(document.querySelectorAll(".service-tab[role='tab']"));
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () {
+        showServiceTrack(tab.id.replace("tab-", ""), false);
+      });
+      tab.addEventListener("keydown", function (ev) {
+        let nextIndex = null;
+        if (ev.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        if (ev.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        if (ev.key === "Home") nextIndex = 0;
+        if (ev.key === "End") nextIndex = tabs.length - 1;
+        if (nextIndex === null) return;
+        ev.preventDefault();
+        showServiceTrack(tabs[nextIndex].id.replace("tab-", ""), true);
+      });
+    });
+
+    document.querySelectorAll("[data-quote-service]").forEach(function (card) {
+      card.addEventListener("click", function () {
+        const serviceEl = document.getElementById("qb-service");
+        const requestedService = card.getAttribute("data-quote-service");
+        if (!serviceEl || !requestedService) return;
+        const optionExists = Array.prototype.some.call(serviceEl.options, function (option) {
+          return option.value === requestedService;
+        });
+        if (!optionExists) return;
+        serviceEl.value = requestedService;
+        serviceEl.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    });
+  }
+
   /* Interactive Quote & Brief Builder */
   function initQuoteBuilder() {
     const serviceEl = document.getElementById("qb-service");
@@ -791,7 +854,56 @@
       return;
     }
 
+    const STUDIO_SERVICES = [
+      "Full Game-Loop Architecture & Refactor",
+      "Codebase Security & Performance Audit",
+      "Ongoing Engineering Retainer"
+    ];
+    const QUICK_PRESETS = [40, 60, 100, 150, 350];
+    const STUDIO_PRESETS = [500, 1000, 2500];
     let currentBrief = "";
+    let usdAutoDefaultedTo500 = false;
+
+    function applyAuditPrefill() {
+      const matchedFlags = getAuditPrefillFlags(window.location.search);
+      if (!matchedFlags.length || !notesEl) return;
+
+      const noteLines = ["Self-audit findings to review:"];
+      matchedFlags.forEach(function (key) {
+        noteLines.push("- " + AUDIT_PREFILL_NOTES[key]);
+      });
+      notesEl.value = noteLines.join("\n");
+
+      if (matchedFlags.length >= 4) {
+        serviceEl.value = "Codebase Security & Performance Audit";
+        showServiceTrack("studio", false);
+      } else {
+        serviceEl.value = "Bug Fix & AI-Code Rescue";
+      }
+      showToast("Loaded " + matchedFlags.length + " self-audit findings into your quote brief.", true);
+    }
+
+    function syncServicePresets() {
+      const isStudio = STUDIO_SERVICES.indexOf(serviceEl.value) !== -1;
+      const presets = isStudio ? STUDIO_PRESETS : QUICK_PRESETS;
+      presetBtns.forEach(function (btn, index) {
+        const value = presets[index];
+        btn.hidden = value === undefined;
+        if (value === undefined) return;
+        btn.setAttribute("data-usd-preset", String(value));
+        btn.textContent = "$" + value;
+      });
+
+      if (isStudio && Number(usdEl.value) < 500) {
+        usdEl.value = "500";
+        usdAutoDefaultedTo500 = true;
+      } else if (!isStudio && usdAutoDefaultedTo500 && Number(usdEl.value) === 500) {
+        usdEl.value = "100";
+        usdAutoDefaultedTo500 = false;
+      } else if (!isStudio) {
+        usdAutoDefaultedTo500 = false;
+      }
+    }
 
     function syncPresetActive(usdValue) {
       presetBtns.forEach(function (btn) {
@@ -842,15 +954,24 @@
 
     presetBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
+        usdAutoDefaultedTo500 = false;
         usdEl.value = btn.getAttribute("data-usd-preset");
         updateQuote();
       });
     });
 
+    function handleServiceChange() {
+      syncServicePresets();
+      updateQuote();
+    }
+
     [serviceEl, usdEl, frameworkEl, timelineEl, notesEl].forEach(function (el) {
       if (!el) return;
-      el.addEventListener("input", updateQuote);
-      el.addEventListener("change", updateQuote);
+      el.addEventListener("input", el === usdEl ? function () {
+        usdAutoDefaultedTo500 = false;
+        updateQuote();
+      } : el === serviceEl ? handleServiceChange : updateQuote);
+      el.addEventListener("change", el === serviceEl ? handleServiceChange : updateQuote);
     });
 
     copyBriefBtn.addEventListener("click", function () {
@@ -863,6 +984,8 @@
         });
     });
 
+    applyAuditPrefill();
+    syncServicePresets();
     updateQuote();
   }
 
@@ -873,6 +996,7 @@
     initDiscordCopyButtons();
     initShowcases();
     initRescueDiff();
+    initServiceTracks();
     initQuoteBuilder();
   });
 })();

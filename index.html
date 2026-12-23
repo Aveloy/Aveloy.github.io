@@ -124,6 +124,7 @@
         </a>
         <div class="nav-links">
           <a href="#services">Services</a>
+          <a href="./audit/">Audit</a>
           <a href="#rescue">AI-Code Rescue</a>
           <a href="#work">Showcases</a>
           <a href="#contact">Quote &amp; Contact</a>
@@ -144,6 +145,7 @@
         </button>
         <a class="btn" href="https://github.com/Aveloy" target="_blank" rel="noopener">GitHub</a>
       </div>
+      <a class="audit-cta" href="./audit/">Free 5-Min Exploit Audit &rarr;</a>
 
       <div class="proof-strip" aria-label="Key delivery details">
         <div class="proof-item">
@@ -169,40 +171,89 @@
     </header>
 
     <main id="main">
-      <section id="services">
-        <h2>Services &amp; Starting Rates</h2>
+      <section id="services" aria-labelledby="services-heading">
+        <h2 id="services-heading">Services &amp; Starting Rates</h2>
         <p class="sub">Flat-rate quotes based on scope and deadline — server validation and clean structure are standard on every job.</p>
-        <div class="grid-3">
-          <article class="card pad">
-            <h3>Bug Fix &amp; AI-Code Rescue</h3>
-            <div class="price">$40+ <span class="price-note">(~10.5k R$)</span></div>
-            <p>Stuck on broken scripts, desyncs, lag, or spaghetti AI-generated code? I debug, refactor, and secure remotes so your game actually ships.</p>
-            <ul>
-              <li>Remote validation &amp; debounce checks</li>
-              <li>Integration fixes across existing systems</li>
-              <li>Fast turnaround (24–72h for small scopes)</li>
-            </ul>
-          </article>
-          <article class="card pad">
-            <h3>Gameplay &amp; Core Systems</h3>
-            <div class="price">$60–$350+ <span class="price-note">(DevEx)</span></div>
-            <p>End-to-end commissioned systems wired cleanly into your existing framework and UI.</p>
-            <ul>
-              <li>Small mechanics / shop / tool logic: $60–$120</li>
-              <li>Quests, Skill Trees, Raids, Progression: $150–$350+</li>
-              <li>Delivered via .rbxm/.rbxl or GitHub PR (Rojo/Argon)</li>
-            </ul>
-          </article>
-          <article class="card pad">
-            <h3>Discord Bots &amp; Retainers</h3>
-            <div class="price">$60+ / Custom</div>
-            <p>Custom tools outside Roblox Studio plus ongoing part-time scripting support for active teams.</p>
-            <ul>
-              <li>Commission, ticket, webhook &amp; verification bots</li>
-              <li>Weekly/monthly maintenance &amp; live bug fixes</li>
-              <li>No raw AI dumps — tested before delivery</li>
-            </ul>
-          </article>
+
+        <div class="service-tabs" role="tablist" aria-label="Service tracks">
+          <button type="button" class="service-tab" id="tab-indie" role="tab" aria-selected="true" aria-controls="panel-indie" tabindex="0">Quick Sprints &amp; Indie Systems</button>
+          <button type="button" class="service-tab" id="tab-studio" role="tab" aria-selected="false" aria-controls="panel-studio" tabindex="-1">Studio Systems &amp; Retainers</button>
+        </div>
+
+        <div class="service-panel" id="panel-indie" role="tabpanel" aria-labelledby="tab-indie">
+          <div class="grid-3">
+            <article class="card pad">
+              <h3>Bug Fix &amp; AI-Code Rescue</h3>
+              <div class="price">$40+ <span class="price-note">(~10.5k R$)</span></div>
+              <p>Stuck on broken scripts, desyncs, lag, or spaghetti AI-generated code? I debug, refactor, and secure remotes so your game actually ships.</p>
+              <ul>
+                <li>Remote validation &amp; debounce checks</li>
+                <li>Integration fixes across existing systems</li>
+                <li>Fast turnaround (24–72h for small scopes)</li>
+              </ul>
+            </article>
+            <article class="card pad">
+              <h3>Gameplay &amp; Core Systems</h3>
+              <div class="price">$60–$350+ <span class="price-note">(DevEx)</span></div>
+              <p>End-to-end commissioned systems wired cleanly into your existing framework and UI.</p>
+              <ul>
+                <li>Small mechanics / shop / tool logic: $60–$120</li>
+                <li>Quests, Skill Trees, Raids, Progression: $150–$350+</li>
+                <li>Delivered via .rbxm/.rbxl or GitHub PR (Rojo/Argon)</li>
+              </ul>
+            </article>
+            <article class="card pad">
+              <h3>Discord Bots &amp; Retainers</h3>
+              <div class="price">$60+ / Custom</div>
+              <p>Custom tools outside Roblox Studio plus ongoing part-time scripting support for active teams.</p>
+              <ul>
+                <li>Commission, ticket, webhook &amp; verification bots</li>
+                <li>Weekly/monthly maintenance &amp; live bug fixes</li>
+                <li>No raw AI dumps — tested before delivery</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="service-panel" id="panel-studio" role="tabpanel" aria-labelledby="tab-studio" hidden>
+          <div class="grid-3">
+            <a class="card pad studio-service-card" href="#contact" data-quote-service="Full Game-Loop Architecture &amp; Refactor">
+              <h3>Full Game-Loop Architecture &amp; Refactor</h3>
+              <div class="price price-custom">Custom / Milestone-Based</div>
+              <p class="studio-scope">Typical studio scope: $500–$2,500+</p>
+              <p>Reorganize a growing game into a modular Rojo/Argon/Studio architecture with predictable ownership and handoff.</p>
+              <ul>
+                <li>Server-authoritative game loops &amp; system boundaries</li>
+                <li>Gameplay, data, and UI integration refactors</li>
+                <li>Architecture docs &amp; implementation handoff</li>
+              </ul>
+              <span class="card-cta-hint">Build a studio quote &rarr;</span>
+            </a>
+            <a class="card pad studio-service-card" href="#contact" data-quote-service="Codebase Security &amp; Performance Audit">
+              <h3>Codebase Security &amp; Performance Audit</h3>
+              <div class="price price-custom">Custom / Milestone-Based</div>
+              <p class="studio-scope">Typical studio scope: $500–$2,500+</p>
+              <p>Trace exploit and lag risks across your live codebase, then turn the findings into a practical remediation plan.</p>
+              <ul>
+                <li>RemoteEvent trust &amp; DataStore integrity audit</li>
+                <li>Leak fixes &amp; <code>--!strict</code> stabilization</li>
+                <li>Prioritized remediation report</li>
+              </ul>
+              <span class="card-cta-hint">Build a studio quote &rarr;</span>
+            </a>
+            <a class="card pad studio-service-card" href="#contact" data-quote-service="Ongoing Engineering Retainer">
+              <h3>Ongoing Engineering Retainer</h3>
+              <div class="price price-custom">Custom / Milestone-Based</div>
+              <p class="studio-scope">Typical studio scope: $500–$2,500+</p>
+              <p>Reserve weekly engineering capacity for an active Roblox team without adding another full-time role.</p>
+              <ul>
+                <li>Reserved weekly hours &amp; planned feature sprints</li>
+                <li>Live-ops patches &amp; maintenance</li>
+                <li>Exploit response &amp; regression fixes</li>
+              </ul>
+              <span class="card-cta-hint">Build a studio quote &rarr;</span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -302,6 +353,11 @@
                   <option value="Gameplay & Core System (Quests / Trees / Raids)" selected>Gameplay &amp; Core System ($150–$350+)</option>
                   <option value="Discord Bot / Automation">Discord Bot / Automation ($60+)</option>
                   <option value="Ongoing Retainer / Custom">Ongoing Retainer / Custom</option>
+                  <optgroup label="Studio Systems &amp; Retainers">
+                    <option value="Full Game-Loop Architecture &amp; Refactor">Full Game-Loop Architecture &amp; Refactor (Custom / Milestone-Based)</option>
+                    <option value="Codebase Security &amp; Performance Audit">Codebase Security &amp; Performance Audit (Custom / Milestone-Based)</option>
+                    <option value="Ongoing Engineering Retainer">Ongoing Engineering Retainer (Custom / Milestone-Based)</option>
+                  </optgroup>
                 </select>
               </div>
 
