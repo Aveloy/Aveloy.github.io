@@ -5,273 +5,459 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Queue — Roblox Gameplay, Backend Systems &amp; Debug Specialist</title>
   <meta name="description" content="Queue — Roblox Luau scripter specializing in integrated gameplay systems, server-validated backend logic, AI-code rescue/debugging, and Discord automation bots." />
-  <style>
-    :root {
-      --bg: #0b0e14;
-      --surface: #121722;
-      --surface-hover: #171e2d;
-      --border: #232c3d;
-      --text: #eef2f7;
-      --muted: #9aa7bc;
-      --accent: #38bdf8;
-      --green: #22c55e;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      padding: 0 20px 80px;
-    }
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: 1020px; margin: 0 auto; }
+  <meta name="theme-color" content="#0b0e14" />
+  <link rel="canonical" href="https://aveloy.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
-    header {
-      padding: 64px 0 42px;
-      border-bottom: 1px solid var(--border);
-    }
-    .status {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 13px; color: var(--green);
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.25);
-      padding: 5px 12px; border-radius: 999px; margin-bottom: 18px;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
-    h1 { font-size: clamp(32px, 5vw, 48px); letter-spacing: -0.03em; margin-bottom: 12px; }
-    .lead { font-size: 18px; color: var(--muted); max-width: 680px; margin-bottom: 24px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .btn {
-      display: inline-block; padding: 11px 20px; border-radius: 8px;
-      font-weight: 600; font-size: 14px; border: 1px solid var(--border);
-      background: var(--surface); transition: 0.15s ease;
-    }
-    .btn:hover { background: var(--surface-hover); border-color: #36455f; }
-    .btn-primary { background: var(--accent); color: #06101b; border-color: var(--accent); }
-    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Queue Portfolio" />
+  <meta property="og:title" content="Queue — Roblox Luau Scripter &amp; Backend Developer" />
+  <meta property="og:description" content="Integrated gameplay systems, server-validated backend logic, AI-code rescue/debugging, and Discord automation bots. Open for commissions &amp; bug-fix sprints." />
+  <meta property="og:url" content="https://aveloy.github.io/" />
+  <meta property="og:image" content="https://aveloy.github.io/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Queue — Roblox Luau Scripter &amp; Backend Developer" />
 
-    section { padding-top: 52px; }
-    h2 { font-size: 22px; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Queue — Roblox Luau Scripter &amp; Backend Developer" />
+  <meta name="twitter:description" content="Integrated gameplay systems, server-validated backend logic, AI-code rescue/debugging, and Discord automation bots." />
+  <meta name="twitter:image" content="https://aveloy.github.io/og-image.png" />
+  <meta name="twitter:image:alt" content="Queue — Roblox Luau Scripter &amp; Backend Developer" />
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://aveloy.github.io/#queue",
+        "name": "Queue",
+        "url": "https://aveloy.github.io/",
+        "jobTitle": "Roblox Luau Scripter & Backend Developer",
+        "description": "Roblox Luau scripter specializing in integrated gameplay systems, server-validated backend logic, AI-code rescue/debugging, and Discord automation bots.",
+        "sameAs": [
+          "https://github.com/Aveloy"
+        ]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://aveloy.github.io/#services",
+        "name": "Roblox Scripting, AI-Code Rescue & Discord Automation",
+        "provider": { "@id": "https://aveloy.github.io/#queue" },
+        "serviceType": "Roblox Luau Game Scripting & Backend Development",
+        "areaServed": "Worldwide",
+        "url": "https://aveloy.github.io/#services",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Commission Services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Bug Fix & AI-Code Rescue"
+              },
+              "priceCurrency": "USD",
+              "price": "40",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "priceCurrency": "USD",
+                "minPrice": 40
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Gameplay & Core Systems"
+              },
+              "priceCurrency": "USD",
+              "price": "60",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "priceCurrency": "USD",
+                "minPrice": 60,
+                "maxPrice": 350
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Discord Bots & Retainers"
+              },
+              "priceCurrency": "USD",
+              "price": "60",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "priceCurrency": "USD",
+                "minPrice": 60
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex; flex-direction: column;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .card:hover { border-color: #384966; transform: translateY(-2px); }
-    .pad { padding: 20px; }
-    .price { font-size: 22px; font-weight: 700; color: var(--accent); margin: 6px 0 10px; }
-    .card h3 { font-size: 17px; margin-bottom: 6px; }
-    .card p { font-size: 14px; color: var(--muted); }
-    .card ul { margin-top: 10px; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
-    .card li { margin-bottom: 4px; }
-
-    .thumb-wrap { position: relative; aspect-ratio: 16 / 9; background: #07090e; overflow: hidden; }
-    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.92; }
-    .play-badge {
-      position: absolute; bottom: 10px; right: 10px;
-      background: rgba(11, 14, 20, 0.85); color: #fff;
-      font-size: 12px; font-weight: 600; padding: 4px 10px;
-      border-radius: 6px; border: 1px solid rgba(255,255,255,0.16);
-    }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-    .tag {
-      font-size: 11.5px; color: #c7d4e8;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      padding: 2px 8px; border-radius: 6px;
-    }
-
-    .stack-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-    .pill {
-      padding: 7px 12px; border-radius: 8px; font-size: 13px;
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-    }
-
-    .terms-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 22px; font-size: 14px; color: var(--muted);
-    }
-    .terms-box strong { color: var(--text); }
-    .terms-box p + p { margin-top: 10px; }
-
-    footer {
-      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
-      font-size: 13px; color: var(--muted); text-align: center;
-    }
-  </style>
+  <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <div class="container">
     <header>
-      <div class="status"><span class="dot"></span> Open for Commissions &amp; Bug-Fix Sprints</div>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a class="brand-mark" href="#top" id="top">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#121722" stroke="#232c3d" stroke-width="3"/>
+            <circle cx="30" cy="30" r="15" fill="none" stroke="#38bdf8" stroke-width="6"/>
+            <path d="M37 37 L49 49" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+          <span>Queue</span>
+        </a>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#rescue">AI-Code Rescue</a>
+          <a href="#work">Showcases</a>
+          <a href="#contact">Quote &amp; Contact</a>
+        </div>
+      </nav>
+
+      <div class="status"><span class="dot" aria-hidden="true"></span> Open for Commissions &amp; Bug-Fix Sprints</div>
       <h1>Queue</h1>
       <p class="lead">
         Roblox Luau scripter &amp; backend developer. I build integrated progression, quest, raid, and transformation systems — and rescue broken or exploit-prone codebases (including AI-generated scripts).
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#contact">Hire / Request Quote</a>
+        <a class="btn btn-primary" href="#contact">Build Quote / Hire</a>
         <a class="btn" href="#work">View Showcases</a>
+        <button type="button" class="copy-pill" data-copy-discord aria-label="Copy Discord handle ave01">
+          <span>Discord: <code>ave01</code></span>
+          <span class="copy-state">Copy</span>
+        </button>
         <a class="btn" href="https://github.com/Aveloy" target="_blank" rel="noopener">GitHub</a>
       </div>
+
+      <div class="proof-strip" aria-label="Key delivery details">
+        <div class="proof-item">
+          <span class="proof-value">24–72h</span>
+          <span class="proof-label">Typical small-scope turnaround</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-value">US Eastern (ET)</span>
+          <span class="proof-label">Primary communication timezone</span>
+        </div>
+        <div class="proof-item">
+          <span class="proof-value">14-day bug-fix window</span>
+          <span class="proof-label">In-scope fixes after source handoff</span>
+        </div>
+      </div>
+
+      <!-- TODO_REPLACE: Optional live Roblox Test Place URL or open commission slots badge.
+      <div class="proof-strip-extra">
+        <a href="TODO_REPLACE_TEST_PLACE_URL" target="_blank" rel="noopener">Live Test Place</a>
+        <span>Open Slots: TODO_REPLACE_SLOT_COUNT</span>
+      </div>
+      -->
     </header>
 
-    <section id="services">
-      <h2>Services &amp; Starting Rates</h2>
-      <p class="sub">Flat-rate quotes based on scope and deadline — server validation and clean structure are standard on every job.</p>
-      <div class="grid-3">
-        <div class="card pad">
-          <h3>Bug Fix &amp; AI-Code Rescue</h3>
-          <div class="price">$40+ <span style="font-size:13px;color:var(--muted);font-weight:400;">(~10.5k R$)</span></div>
-          <p>Stuck on broken scripts, desyncs, lag, or spaghetti AI-generated code? I debug, refactor, and secure remotes so your game actually ships.</p>
-          <ul>
-            <li>Remote validation &amp; debounce checks</li>
-            <li>Integration fixes across existing systems</li>
-            <li>Fast turnaround (24–72h for small scopes)</li>
-          </ul>
+    <main id="main">
+      <section id="services">
+        <h2>Services &amp; Starting Rates</h2>
+        <p class="sub">Flat-rate quotes based on scope and deadline — server validation and clean structure are standard on every job.</p>
+        <div class="grid-3">
+          <article class="card pad">
+            <h3>Bug Fix &amp; AI-Code Rescue</h3>
+            <div class="price">$40+ <span class="price-note">(~10.5k R$)</span></div>
+            <p>Stuck on broken scripts, desyncs, lag, or spaghetti AI-generated code? I debug, refactor, and secure remotes so your game actually ships.</p>
+            <ul>
+              <li>Remote validation &amp; debounce checks</li>
+              <li>Integration fixes across existing systems</li>
+              <li>Fast turnaround (24–72h for small scopes)</li>
+            </ul>
+          </article>
+          <article class="card pad">
+            <h3>Gameplay &amp; Core Systems</h3>
+            <div class="price">$60–$350+ <span class="price-note">(DevEx)</span></div>
+            <p>End-to-end commissioned systems wired cleanly into your existing framework and UI.</p>
+            <ul>
+              <li>Small mechanics / shop / tool logic: $60–$120</li>
+              <li>Quests, Skill Trees, Raids, Progression: $150–$350+</li>
+              <li>Delivered via .rbxm/.rbxl or GitHub PR (Rojo/Argon)</li>
+            </ul>
+          </article>
+          <article class="card pad">
+            <h3>Discord Bots &amp; Retainers</h3>
+            <div class="price">$60+ / Custom</div>
+            <p>Custom tools outside Roblox Studio plus ongoing part-time scripting support for active teams.</p>
+            <ul>
+              <li>Commission, ticket, webhook &amp; verification bots</li>
+              <li>Weekly/monthly maintenance &amp; live bug fixes</li>
+              <li>No raw AI dumps — tested before delivery</li>
+            </ul>
+          </article>
         </div>
-        <div class="card pad">
-          <h3>Gameplay &amp; Core Systems</h3>
-          <div class="price">$60–$350+ <span style="font-size:13px;color:var(--muted);font-weight:400;">(DevEx)</span></div>
-          <p>End-to-end commissioned systems wired cleanly into your existing framework and UI.</p>
-          <ul>
-            <li>Small mechanics / shop / tool logic: $60–$120</li>
-            <li>Quests, Skill Trees, Raids, Progression: $150–$350+</li>
-            <li>Delivered via .rbxm/.rbxl or GitHub PR (Rojo/Argon)</li>
-          </ul>
+      </section>
+
+      <section id="rescue" aria-labelledby="rescue-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="rescue-heading">AI-Code Rescue: Before vs. After</h2>
+            <p class="sub">Click any callout pin (or highlighted code line) to compare a typical exploit-prone remote handler against a hardened <code>--!strict</code> Luau refactor.</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="copy-after-luau">Copy After Script</button>
         </div>
-        <div class="card pad">
-          <h3>Discord Bots &amp; Retainers</h3>
-          <div class="price">$60+ / Custom</div>
-          <p>Custom tools outside Roblox Studio plus ongoing part-time scripting support for active teams.</p>
-          <ul>
-            <li>Commission, ticket, webhook &amp; verification bots</li>
-            <li>Weekly/monthly maintenance &amp; live bug fixes</li>
-            <li>No raw AI dumps — tested before delivery</li>
-          </ul>
+
+        <div class="rescue-shell">
+          <div class="rescue-toolbar">
+            <div class="callout-bar" id="callout-pins" role="group" aria-label="Security and refactor callout pins"></div>
+          </div>
+
+          <div class="callout-detail" id="callout-detail" aria-live="polite"></div>
+
+          <div class="diff-mobile-toggle" role="group" aria-label="Toggle code view">
+            <button type="button" class="diff-toggle-btn is-active" data-diff-view="before" aria-pressed="true">Before (Risky)</button>
+            <button type="button" class="diff-toggle-btn" data-diff-view="after" aria-pressed="false">After (Hardened)</button>
+          </div>
+
+          <div class="diff-grid" id="diff-grid" data-mobile-view="before">
+            <div class="diff-pane" data-pane="before">
+              <div class="diff-pane-head">
+                <span class="pane-label"><span class="dot-red" aria-hidden="true"></span> Before — Unvalidated / Leaking</span>
+                <span style="color:var(--muted);font-family:var(--mono);font-size:11.5px;">24 lines</span>
+              </div>
+              <div class="code-scroll" id="diff-before-code" role="region" aria-label="Before Luau code example"></div>
+            </div>
+
+            <div class="diff-pane" data-pane="after">
+              <div class="diff-pane-head">
+                <span class="pane-label"><span class="dot-green" aria-hidden="true"></span> After — Hardened Luau (--!strict)</span>
+                <span style="color:var(--muted);font-family:var(--mono);font-size:11.5px;">71 lines</span>
+              </div>
+              <div class="code-scroll" id="diff-after-code" role="region" aria-label="After Luau code example"></div>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="work">
-      <h2>Selected Commission Showcases</h2>
-      <p class="sub">Click any card to watch the YouTube demo. Client-provided maps/assets are noted where applicable.</p>
-      <div class="grid-2">
+      <section id="work" aria-labelledby="work-heading">
+        <h2 id="work-heading">Selected Commission Showcases</h2>
+        <p class="sub">Filter by system type or click any card to open the demo player and architecture notes. Videos load lazily only when opened.</p>
 
-        <a class="card" href="https://www.youtube.com/watch?v=lL2sJeDQTfg" target="_blank" rel="noopener">
-          <div class="thumb-wrap">
-            <img src="https://i.ytimg.com/vi/lL2sJeDQTfg/hqdefault.jpg" alt="Eco Infiltration Raids showcase thumbnail" loading="lazy" />
-            <span class="play-badge">Watch Video &#8599;</span>
-          </div>
-          <div class="pad">
-            <h3>Economy: Infiltration Raids</h3>
-            <p>Commissioned economy-driven infiltration raid system built for structured gameplay loops and player rewards.</p>
-            <div class="tags"><span class="tag">Commission</span><span class="tag">Economy</span><span class="tag">Raid Loop</span></div>
-          </div>
-        </a>
+        <div class="filter-row">
+          <div class="filter-pills" id="showcase-filters" role="group" aria-label="Filter showcases by category"></div>
+          <div class="filter-count" id="showcase-count" aria-live="polite"></div>
+        </div>
 
-        <a class="card" href="https://www.youtube.com/watch?v=QvJXiOPWlfI" target="_blank" rel="noopener">
-          <div class="thumb-wrap">
-            <img src="https://i.ytimg.com/vi/QvJXiOPWlfI/hqdefault.jpg" alt="Devil Trigger Progression showcase thumbnail" loading="lazy" />
-            <span class="play-badge">Watch Video &#8599;</span>
-          </div>
-          <div class="pad">
-            <h3>Devil Trigger Transformation Progression</h3>
-            <p>Multi-stage transformation progression system transitioning from Base to Devil Trigger and Sin Devil Trigger states.</p>
-            <div class="tags"><span class="tag">Commission</span><span class="tag">Progression</span><span class="tag">State System</span></div>
-          </div>
-        </a>
+        <div class="grid-2" id="showcase-grid">
+          <noscript>
+            <p class="sub">JavaScript is disabled. Watch the 6 showcases directly on YouTube:
+              <a href="https://www.youtube.com/watch?v=lL2sJeDQTfg" target="_blank" rel="noopener">Economy: Infiltration Raids</a>,
+              <a href="https://www.youtube.com/watch?v=QvJXiOPWlfI" target="_blank" rel="noopener">Devil Trigger Transformation Progression</a>,
+              <a href="https://www.youtube.com/watch?v=R35yWzhnP14" target="_blank" rel="noopener">Mission &amp; Quest System (PC + Mobile)</a>,
+              <a href="https://www.youtube.com/watch?v=6HZ-xNRvZ6k" target="_blank" rel="noopener">Progression System (Revised)</a>,
+              <a href="https://www.youtube.com/watch?v=a45SR0cKKnQ" target="_blank" rel="noopener">Skill &amp; Stat Tree System</a>,
+              <a href="https://www.youtube.com/watch?v=GIZFRjSojWA" target="_blank" rel="noopener">Shinobi Mock Battle / Gauntlet Event</a>.
+            </p>
+          </noscript>
+        </div>
+      </section>
 
-        <a class="card" href="https://www.youtube.com/watch?v=R35yWzhnP14" target="_blank" rel="noopener">
-          <div class="thumb-wrap">
-            <img src="https://i.ytimg.com/vi/R35yWzhnP14/hqdefault.jpg" alt="Mission and Quest System showcase thumbnail" loading="lazy" />
-            <span class="play-badge">Watch Video &#8599;</span>
-          </div>
-          <div class="pad">
-            <h3>Mission &amp; Quest System (PC + Mobile)</h3>
-            <p>Multi-type quest commission featuring Recon, Delivery, and Bounty mission flows, built with mobile UI support.</p>
-            <div class="tags"><span class="tag">Commission</span><span class="tag">Missions</span><span class="tag">Mobile UI</span></div>
-          </div>
-        </a>
+      <section id="stack">
+        <h2>Workflow &amp; Tools</h2>
+        <div class="stack-bar">
+          <span class="pill">Luau</span>
+          <span class="pill">Roblox Studio</span>
+          <span class="pill">Rojo</span>
+          <span class="pill">Argon</span>
+          <span class="pill">Git &amp; GitHub</span>
+          <span class="pill">VS Code</span>
+          <span class="pill">Client/Server Validation</span>
+          <span class="pill">Mobile UI Integration</span>
+        </div>
+      </section>
 
-        <a class="card" href="https://www.youtube.com/watch?v=6HZ-xNRvZ6k" target="_blank" rel="noopener">
-          <div class="thumb-wrap">
-            <img src="https://i.ytimg.com/vi/6HZ-xNRvZ6k/hqdefault.jpg" alt="Progression System Revised showcase thumbnail" loading="lazy" />
-            <span class="play-badge">Watch Video &#8599;</span>
-          </div>
-          <div class="pad">
-            <h3>Progression System (Revised)</h3>
-            <p>Updated commissioned progression architecture designed for structured player advancement and cleaner extensibility.</p>
-            <div class="tags"><span class="tag">Commission</span><span class="tag">Progression</span><span class="tag">Backend</span></div>
-          </div>
-        </a>
+      <section id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Quote Builder &amp; Contact</h2>
+        <p class="sub">Estimate USD or Robux at standard DevEx rate (<strong>$0.0038/R$</strong>), copy a formatted brief, and send it to <strong>ave01</strong> on Discord.</p>
 
-        <a class="card" href="https://www.youtube.com/watch?v=a45SR0cKKnQ" target="_blank" rel="noopener">
-          <div class="thumb-wrap">
-            <img src="https://i.ytimg.com/vi/a45SR0cKKnQ/hqdefault.jpg" alt="Skill and Stat Tree showcase thumbnail" loading="lazy" />
-            <span class="play-badge">Watch Video &#8599;</span>
-          </div>
-          <div class="pad">
-            <h3>Skill &amp; Stat Tree System</h3>
-            <p>Commissioned skill and stat tree system handling player upgrades, branching progression, and UI integration.</p>
-            <div class="tags"><span class="tag">Commission</span><span class="tag">Skill Tree</span><span class="tag">UI Hookup</span></div>
-          </div>
-        </a>
+        <div class="contact-layout">
+          <div class="builder-card">
+            <h3>Interactive Quote &amp; Brief Builder</h3>
+            <p class="builder-sub">Copy-only brief generator — no data leaves your browser.</p>
 
-        <a class="card" href="https://www.youtube.com/watch?v=GIZFRjSojWA" target="_blank" rel="noopener">
-          <div class="thumb-wrap">
-            <img src="https://i.ytimg.com/vi/GIZFRjSojWA/hqdefault.jpg" alt="Gauntlet Event showcase thumbnail" loading="lazy" />
-            <span class="play-badge">Watch Video &#8599;</span>
+            <div class="form-grid">
+              <div class="field field-full">
+                <label for="qb-service">Service Type</label>
+                <select id="qb-service">
+                  <option value="Bug Fix & AI-Code Rescue">Bug Fix &amp; AI-Code Rescue ($40+)</option>
+                  <option value="Small Mechanic / Shop / Tool Logic">Small Mechanic / Shop / Tool Logic ($60–$120)</option>
+                  <option value="Gameplay & Core System (Quests / Trees / Raids)" selected>Gameplay &amp; Core System ($150–$350+)</option>
+                  <option value="Discord Bot / Automation">Discord Bot / Automation ($60+)</option>
+                  <option value="Ongoing Retainer / Custom">Ongoing Retainer / Custom</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="qb-usd">Estimated Scope (USD)</label>
+                <input id="qb-usd" type="number" min="1" step="1" value="100" inputmode="numeric" />
+                <div class="preset-row" aria-label="Quick USD presets">
+                  <button type="button" class="preset-btn" data-usd-preset="40">$40</button>
+                  <button type="button" class="preset-btn" data-usd-preset="60">$60</button>
+                  <button type="button" class="preset-btn is-active" data-usd-preset="100">$100</button>
+                  <button type="button" class="preset-btn" data-usd-preset="150">$150</button>
+                  <button type="button" class="preset-btn" data-usd-preset="350">$350</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="qb-framework">Framework / Repo</label>
+                <select id="qb-framework">
+                  <option value="Roblox Studio">Roblox Studio (.rbxm / .rbxl)</option>
+                  <option value="Rojo">Rojo</option>
+                  <option value="Argon">Argon</option>
+                  <option value="GitHub">GitHub (PR Workflow)</option>
+                </select>
+              </div>
+
+              <div class="field field-full">
+                <label for="qb-timeline">Target Timeline</label>
+                <select id="qb-timeline">
+                  <option value="Urgent (24–72h for small scopes)">Urgent (24–72h for small scopes)</option>
+                  <option value="Standard (1–2 weeks)" selected>Standard (1–2 weeks)</option>
+                  <option value="Flexible (2+ weeks)">Flexible (2+ weeks)</option>
+                </select>
+              </div>
+
+              <div class="field field-full">
+                <label for="qb-notes">Brief Notes (optional)</label>
+                <textarea id="qb-notes" placeholder="Example: Need server-validated quest system hooked into existing mobile HUD..."></textarea>
+              </div>
+            </div>
+
+            <div class="quote-summary">
+              <div class="quote-grid">
+                <div class="quote-stat">
+                  <span class="quote-stat-label">USD Estimate</span>
+                  <span class="quote-stat-val" id="qb-out-usd">$100</span>
+                </div>
+                <div class="quote-stat">
+                  <span class="quote-stat-label">Group Payout (DevEx)</span>
+                  <span class="quote-stat-val" id="qb-out-group">26,316 R$</span>
+                </div>
+                <div class="quote-stat is-green">
+                  <span class="quote-stat-label">Game Pass / Dev Product</span>
+                  <span class="quote-stat-val" id="qb-out-pass">37,595 R$</span>
+                </div>
+              </div>
+              <p class="quote-math-note" id="qb-out-check"></p>
+            </div>
+
+            <pre class="brief-preview" id="qb-brief-preview" aria-label="Formatted Discord brief preview"></pre>
+
+            <div class="builder-actions">
+              <button type="button" class="btn btn-primary" id="qb-copy-brief">Copy Formatted Discord Brief</button>
+              <button type="button" class="copy-pill" data-copy-discord aria-label="Copy Discord handle ave01">
+                <code>ave01</code>
+                <span class="copy-state">Copy Handle</span>
+              </button>
+            </div>
           </div>
-          <div class="pad">
-            <h3>Shinobi Mock Battle / Gauntlet Event</h3>
-            <p>Event scripting for a structured gauntlet battle flow (map provided by client).</p>
-            <div class="tags"><span class="tag">Commission</span><span class="tag">Event System</span><span class="tag">Scripting Only</span></div>
-          </div>
-        </a>
 
-      </div>
-    </section>
+          <aside class="terms-box" aria-label="Commission terms and contact details">
+            <h3>How Commissions Work</h3>
+            <p><strong>Process:</strong> Send a feature breakdown + deadline &rarr; receive a flat quote &amp; milestones &rarr; 50% deposit (or milestone split) &rarr; test live in my test place before final payment &rarr; source handoff + 14 days of in-scope bug fixes.</p>
+            <p><strong>Payments:</strong> PayPal (Goods &amp; Services invoice) or Robux at standard DevEx rate (<strong>$0.0038/R$</strong> via Group Payouts; Marketplace 30% fee covered by client when paying via Game Pass / Dev Product). No % rev-share-only deals.</p>
+            <p><strong>Scope Note:</strong> Commissions cover scripting &amp; UI integration. Custom 3D models, maps, animations, VFX, and graphic UI designs should be provided by the client unless quoted separately.</p>
 
-    <section id="stack">
-      <h2>Workflow &amp; Tools</h2>
-      <div class="stack-bar">
-        <span class="pill">Luau</span>
-        <span class="pill">Roblox Studio</span>
-        <span class="pill">Rojo</span>
-        <span class="pill">Argon</span>
-        <span class="pill">Git &amp; GitHub</span>
-        <span class="pill">VS Code</span>
-        <span class="pill">Client/Server Validation</span>
-        <span class="pill">Mobile UI Integration</span>
-      </div>
-    </section>
+            <hr class="terms-divider" />
 
-    <section id="contact">
-      <h2>How Commissions Work &amp; Contact</h2>
-      <div class="terms-box">
-        <p><strong>Process:</strong> Send a feature breakdown + deadline &rarr; receive a flat quote &amp; milestones &rarr; 50% deposit (or milestone split) &rarr; test live in my test place before final payment &rarr; source handoff + 14 days of in-scope bug fixes.</p>
-        <p><strong>Payments:</strong> PayPal (Goods &amp; Services invoice) or Robux at standard DevEx rate (<strong>$0.0038/R$</strong> via Group Payouts; Marketplace fees covered by client if paid via pass/shirt). No % rev-share-only deals.</p>
-        <p><strong>Scope Note:</strong> Commissions cover scripting &amp; UI integration. Custom 3D models, maps, animations, VFX, and graphic UI designs should be provided by the client unless quoted separately.</p>
-        <p style="margin-top:16px;">
-          <strong>Discord:</strong> <code>ave01</code> (Queue) &nbsp;|&nbsp;
-          <strong>Timezone:</strong> US Eastern (ET)<br />
-          <strong>Include in your DM:</strong> System summary, framework (Studio / Rojo / GitHub), budget, and deadline.
-        </p>
-      </div>
-    </section>
+            <div class="contact-meta">
+              <div class="contact-row">
+                <span><strong>Discord</strong></span>
+                <button type="button" class="btn btn-sm" data-copy-discord style="border-style:dashed;border-color:var(--accent-border);">
+                  <code>ave01</code> <span class="copy-state" style="color:var(--muted);font-size:11.5px;">Copy</span>
+                </button>
+              </div>
+              <div class="contact-row">
+                <span><strong>Timezone</strong></span>
+                <span>US Eastern (ET)</span>
+              </div>
+              <div class="contact-row">
+                <span><strong>GitHub</strong></span>
+                <a href="https://github.com/Aveloy" target="_blank" rel="noopener" style="color:var(--accent);font-family:var(--mono);font-size:13px;">github.com/Aveloy &#8599;</a>
+              </div>
+            </div>
+
+            <p style="font-size:13px;"><strong>Include in your DM:</strong> System summary, framework (Studio / Rojo / Argon / GitHub), budget, and deadline.</p>
+
+            <!-- TODO_REPLACE: Add verified client testimonials only once confirmed and attributed.
+            <div class="testimonials">
+              <blockquote>"TODO_REPLACE_QUOTE" — TODO_REPLACE_CLIENT</blockquote>
+            </div>
+            -->
+          </aside>
+        </div>
+      </section>
+    </main>
 
     <footer>
-      &copy; 2026 Queue &middot; Roblox Scripting, Debugging &amp; Automation
+      &copy; 2026 Queue &middot; Roblox Scripting, Debugging &amp; Automation &middot;
+      <a href="https://github.com/Aveloy" target="_blank" rel="noopener" style="color:var(--accent);">GitHub</a>
     </footer>
   </div>
+
+  <!-- Accessible Showcase Modal -->
+  <div class="modal-backdrop" id="showcase-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h3 id="modal-title">Showcase</h3>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Showcase details tabs">
+        <button type="button" class="modal-tab" id="tab-video" role="tab" aria-selected="true" aria-controls="panel-video">Video Demo</button>
+        <button type="button" class="modal-tab" id="tab-hood" role="tab" aria-selected="false" aria-controls="panel-hood">Under the Hood</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="panel-video" role="tabpanel" aria-labelledby="tab-video">
+          <div class="video-frame-wrap" id="modal-video-wrap">
+            <iframe
+              id="modal-iframe"
+              title="YouTube showcase video player"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          </div>
+          <p class="modal-summary" id="modal-summary"></p>
+          <div class="modal-client-note" id="modal-client-note" hidden></div>
+        </div>
+
+        <div id="panel-hood" role="tabpanel" aria-labelledby="tab-hood" hidden>
+          <div id="modal-hood-content"></div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <div class="tags" id="modal-tags" style="margin-top:0;"></div>
+        <a class="btn btn-sm" id="modal-youtube-link" href="https://www.youtube.com/" target="_blank" rel="noopener">Open on YouTube &#8599;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/showcases.js"></script>
+  <script src="./assets/app.js"></script>
 </body>
 </html>
