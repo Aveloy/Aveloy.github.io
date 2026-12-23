@@ -461,7 +461,7 @@ h2 {
   margin: 2px 0 14px;
 }
 
-.studio-service-card {
+.quote-service-card {
   height: 100%;
   color: inherit;
 }
@@ -479,7 +479,7 @@ h2 {
   font-weight: 400;
 }
 
-.studio-service-card .card-cta-hint {
+.quote-service-card .card-cta-hint {
   margin-top: auto;
   padding-top: 14px;
 }
@@ -627,6 +627,39 @@ h2 {
 }
 
 /* AI-Code Rescue Diff Viewer */
+.rescue-scenario-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.rescue-scenario-tab {
+  flex: 1 1 180px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rescue-scenario-tab:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+.rescue-scenario-tab[aria-selected="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
 .rescue-shell {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1271,6 +1304,25 @@ h2 {
   margin-bottom: 8px;
 }
 
+.hood-contract-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.hood-contract-head h4 {
+  margin-bottom: 0;
+}
+
+.hood-contract-note {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .hood-list {
   padding-left: 18px;
   color: var(--muted);
@@ -1310,6 +1362,12 @@ h2 {
   padding: 14px 20px;
   border-top: 1px solid var(--border);
   background: var(--surface-2);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 /* Toast */

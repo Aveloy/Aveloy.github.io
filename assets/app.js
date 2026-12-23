@@ -162,6 +162,233 @@
     }
   ];
 
+  const DATASTORE_BEFORE_LUAU = [
+    "local DataStoreService = game:GetService(\"DataStoreService\")",
+    "local MarketplaceService = game:GetService(\"MarketplaceService\")",
+    "local store = DataStoreService:GetDataStore(\"PlayerEconomy\")",
+    "",
+    "MarketplaceService.ProcessReceipt = function(receiptInfo)",
+    "\tlocal player = game.Players:GetPlayerByUserId(receiptInfo.PlayerId)",
+    "\tlocal coins = player.leaderstats.Coins",
+    "",
+    "\t-- [1] Grants before knowing whether the save succeeded",
+    "\tcoins.Value += 100",
+    "",
+    "\t-- [2] SetAsync overwrites newer data; retries can grant again",
+    "\tstore:SetAsync(\"player_\" .. receiptInfo.PlayerId, { Coins = coins.Value })",
+    "\treturn Enum.ProductPurchaseDecision.PurchaseGranted",
+    "end"
+  ].join("\n");
+
+  const DATASTORE_AFTER_LUAU = [
+    "--!strict",
+    "local DataStoreService = game:GetService(\"DataStoreService\")",
+    "local MarketplaceService = game:GetService(\"MarketplaceService\")",
+    "local Players = game:GetService(\"Players\")",
+    "local store = DataStoreService:GetDataStore(\"PlayerEconomy\")",
+    "",
+    "type ReceiptInfo = {",
+    "\tPlayerId: number,",
+    "\tPurchaseId: string,",
+    "}",
+    "type SaveData = {",
+    "\tcoins: number,",
+    "\treceipts: { [string]: boolean },",
+    "}",
+    "",
+    "local GRANT = 100",
+    "",
+    "MarketplaceService.ProcessReceipt = function(receiptInfo: ReceiptInfo): Enum.ProductPurchaseDecision",
+    "\tlocal player = Players:GetPlayerByUserId(receiptInfo.PlayerId)",
+    "\tif not player then return Enum.ProductPurchaseDecision.NotProcessedYet end",
+    "\tlocal alreadyProcessed = false",
+    "\tlocal ok, err = pcall(function()",
+    "\t\tstore:UpdateAsync(\"player_\" .. receiptInfo.PlayerId, function(data: SaveData?): SaveData",
+    "\t\t\tlocal nextData = data or { coins = 0, receipts = {} }",
+    "\t\t\tif nextData.receipts[receiptInfo.PurchaseId] then",
+    "\t\t\t\talreadyProcessed = true",
+    "\t\t\t\treturn nextData",
+    "\t\t\tend",
+    "\t\t\t-- [1] Never yield: commit the PurchaseId ledger and reward together",
+    "\t\t\tnextData.receipts[receiptInfo.PurchaseId] = true",
+    "\t\t\tnextData.coins += GRANT",
+    "\t\t\treturn nextData",
+    "\t\tend)",
+    "\tend)",
+    "\tif not ok then",
+    "\t\twarn(err)",
+    "\t\treturn Enum.ProductPurchaseDecision.NotProcessedYet",
+    "\tend",
+    "\tif not alreadyProcessed then",
+    "\t\tlocal stats = player:FindFirstChild(\"leaderstats\")",
+    "\t\tlocal coins = stats and stats:FindFirstChild(\"Coins\")",
+    "\t\tif coins and coins:IsA(\"IntValue\") then",
+    "\t\t\tcoins.Value += GRANT",
+    "\t\tend",
+    "\tend",
+    "\treturn Enum.ProductPurchaseDecision.PurchaseGranted",
+    "end"
+  ].join("\n");
+
+  const CONNECTION_BEFORE_LUAU = [
+    "local RunService = game:GetService(\"RunService\")",
+    "local pad = script.Parent",
+    "local lastTouch = {}",
+    "",
+    "pad.Touched:Connect(function(hit)",
+    "\tlocal player = game.Players:GetPlayerFromCharacter(hit.Parent)",
+    "\tif not player then return end",
+    "\tlocal now = tick()",
+    "\tif lastTouch[player] and now - lastTouch[player] < 1 then return end",
+    "\tlastTouch[player] = now",
+    "\t-- [1] Legacy spawn/wait can fire after teardown",
+    "\tspawn(function()",
+    "\t\twait(1)",
+    "\t\tplayer.leaderstats.Coins.Value += 10",
+    "\tend)",
+    "end)",
+    "",
+    "-- [2] Neither connection is stored or disconnected",
+    "RunService.Heartbeat:Connect(function()",
+    "\t-- Repeated work continues after pad removal",
+    "end)"
+  ].join("\n");
+
+  const CONNECTION_AFTER_LUAU = [
+    "--!strict",
+    "local Players = game:GetService(\"Players\")",
+    "local RunService = game:GetService(\"RunService\")",
+    "",
+    "local pad = script.Parent :: BasePart",
+    "local COOLDOWN = 1",
+    "local REWARD = 10",
+    "local lastTouched: { [Player]: number } = {}",
+    "local connections: { RBXScriptConnection } = {}",
+    "",
+    "local function onTouched(hit: BasePart)",
+    "\tlocal character = hit.Parent",
+    "\tif not character then return end",
+    "\tlocal player = Players:GetPlayerFromCharacter(character)",
+    "\tif not player then return end",
+    "\tlocal now = os.clock()",
+    "\tlocal previous = lastTouched[player]",
+    "\tif previous and now - previous < COOLDOWN then return end",
+    "\tlastTouched[player] = now",
+    "\ttask.spawn(function()",
+    "\t\ttask.wait(1)",
+    "\t\tif not pad.Parent then return end",
+    "\t\tlocal stats = player:FindFirstChild(\"leaderstats\")",
+    "\t\tlocal coins = stats and stats:FindFirstChild(\"Coins\")",
+    "\t\tif coins and coins:IsA(\"IntValue\") then",
+    "\t\t\tcoins.Value += REWARD",
+    "\t\tend",
+    "\tend)",
+    "end",
+    "",
+    "table.insert(connections, pad.Touched:Connect(onTouched))",
+    "table.insert(connections, RunService.Heartbeat:Connect(function()",
+    "\t-- Bounded per-frame work belongs here",
+    "end))",
+    "table.insert(connections, Players.PlayerRemoving:Connect(function(player: Player)",
+    "\tlastTouched[player] = nil",
+    "end))",
+    "",
+    "local function teardown()",
+    "\tfor _, connection in ipairs(connections) do",
+    "\t\tconnection:Disconnect()",
+    "\tend",
+    "\ttable.clear(connections)",
+    "\ttable.clear(lastTouched)",
+    "end",
+    "",
+    "table.insert(connections, pad.AncestryChanged:Connect(function(_child: Instance, parent: Instance?)",
+    "\tif parent then return end",
+    "\tteardown()",
+    "end))"
+  ].join("\n");
+
+  const RESCUE_SCENARIOS = [
+    {
+      id: "remote",
+      label: "Exploitable Remote",
+      before: BEFORE_LUAU,
+      after: AFTER_LUAU,
+      callouts: DIFF_CALLOUTS
+    },
+    {
+      id: "datastore",
+      label: "DataStore Double-Payout",
+      before: DATASTORE_BEFORE_LUAU,
+      after: DATASTORE_AFTER_LUAU,
+      callouts: [
+        {
+          id: 1,
+          shortLabel: "Atomic Update",
+          title: "UpdateAsync transform commits data without yielding",
+          body: "The Before script grants first and overwrites with `SetAsync`. The After script uses one non-yielding `UpdateAsync` transform to update the balance and receipt ledger together.",
+          beforeLines: [9, 10, 12, 13],
+          afterLines: [22, 23, 29, 30, 31, 32, 33, 34]
+        },
+        {
+          id: 2,
+          shortLabel: "PurchaseId Ledger",
+          title: "Receipt retries remain idempotent",
+          body: "A saved `PurchaseId` short-circuits duplicate transforms. The live balance changes only after a successful new save, so receipt retries do not grant the purchase twice.",
+          beforeLines: [12, 13, 14],
+          afterLines: [25, 26, 27, 28, 39, 40, 41, 42, 43, 44, 45]
+        },
+        {
+          id: 3,
+          shortLabel: "Save Failure",
+          title: "Grant only after the save succeeds",
+          body: "A failed save returns `NotProcessedYet`, allowing Roblox to retry. `PurchaseGranted` is returned only after `UpdateAsync` completes successfully.",
+          beforeLines: [13, 14],
+          afterLines: [35, 36, 37, 38, 46]
+        }
+      ]
+    },
+    {
+      id: "connections",
+      label: "Connection Leak & wait() Race",
+      before: CONNECTION_BEFORE_LUAU,
+      after: CONNECTION_AFTER_LUAU,
+      callouts: [
+        {
+          id: 1,
+          shortLabel: "Per-Player Debounce",
+          title: "os.clock() cooldowns are isolated per player",
+          body: "The After handler keeps a per-player `os.clock()` timestamp and rejects touches inside `COOLDOWN` without blocking other players.",
+          beforeLines: [8, 9, 10],
+          afterLines: [16, 17, 18, 19]
+        },
+        {
+          id: 2,
+          shortLabel: "Modern Task Timing",
+          title: "task.wait() and task.spawn() replace legacy timing",
+          body: "The delayed reward uses `task.spawn()` and `task.wait(1)`, then checks that the pad still exists and uses guarded instances instead of blind indexing.",
+          beforeLines: [11, 12, 13, 14, 15],
+          afterLines: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+        },
+        {
+          id: 3,
+          shortLabel: "Stored Connections",
+          title: "Every connection is disconnected on teardown",
+          body: "Touched, Heartbeat, PlayerRemoving, and AncestryChanged handles are stored. Removal calls `teardown()`, which disconnects every handle and clears state.",
+          beforeLines: [5, 18, 19, 20, 21],
+          afterLines: [31, 32, 33, 34, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49, 50]
+        },
+        {
+          id: 4,
+          shortLabel: "Player Cleanup",
+          title: "Player state is cleared on leave and removal",
+          body: "PlayerRemoving removes per-player debounce entries, while teardown clears any remaining timestamps instead of retaining players after the pad is gone.",
+          beforeLines: [3, 9, 10],
+          afterLines: [35, 36, 37, 43, 44]
+        }
+      ]
+    }
+  ];
+
   /* Exact integer-safe Robux quote math at DevEx $0.0038/R$ (19/50 cents per R$).
    * groupRobux = ceil(usd / 0.0038)
    * passRobux  = smallest integer p where floor((p * 7) / 10) >= groupRobux
@@ -210,11 +437,11 @@
   /* Safe single-pass Luau syntax highlighter (always escapes raw HTML first). */
   const LUAU_KEYWORDS = new Set([
     "local", "function", "end", "if", "then", "else", "elseif", "for", "do",
-    "return", "and", "or", "not", "nil", "true", "false", "break"
+    "return", "and", "or", "not", "nil", "true", "false", "break", "export", "type", "in"
   ]);
   const LUAU_TYPES = new Set([
-    "Player", "Model", "Humanoid", "BasePart", "IntValue", "RemoteEvent",
-    "Instance", "thread", "number", "unknown"
+    "Player", "Model", "Humanoid", "BasePart", "IntValue", "RemoteEvent", "RBXScriptConnection",
+    "Instance", "thread", "number", "string", "boolean", "unknown"
   ]);
   const LUAU_TOKEN_RE =
     /(--!strict|--[^\n]*|"(?:\\.|[^"\\])*"|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
@@ -349,7 +576,9 @@
     const modalClientNote = document.getElementById("modal-client-note");
     const modalHoodContent = document.getElementById("modal-hood-content");
     const modalYoutubeLink = document.getElementById("modal-youtube-link");
+    const modalCopyLink = document.getElementById("modal-copy-link");
     const modalTags = document.getElementById("modal-tags");
+    const thumbnailVariants = ["maxresdefault.jpg", "sddefault.jpg", "hqdefault.jpg"];
 
     if (!grid || !filterContainer || !modalBackdrop || !modalDialog) return;
 
@@ -401,6 +630,8 @@
       const showVideo = tabName === "video";
       modalTabVideo.setAttribute("aria-selected", String(showVideo));
       modalTabHood.setAttribute("aria-selected", String(!showVideo));
+      modalTabVideo.tabIndex = showVideo ? 0 : -1;
+      modalTabHood.tabIndex = showVideo ? -1 : 0;
       panelVideo.hidden = !showVideo;
       panelHood.hidden = showVideo;
     }
@@ -428,11 +659,15 @@
       });
       html += "</ul></div>";
 
-      html += '<div class="hood-section"><h4>Code Snippet</h4>';
+      html +=
+        '<div class="hood-section"><div class="hood-contract-head"><h4>Interface Contract (Sanitized)</h4>' +
+        (item.snippet ? '<button type="button" class="btn btn-sm" id="copy-interface">Copy Interface</button>' : "") +
+        "</div>";
       if (item.snippet) {
         html +=
+          '<p class="hood-contract-note">Illustrative contract written fresh — client source remains private.</p>' +
           '<pre class="hood-snippet-pre"><code>' +
-          escapeHtml(item.snippet) +
+          item.snippet.split("\n").map(highlightLuauLine).join("\n") +
           "</code></pre>";
       } else {
         html +=
@@ -440,6 +675,18 @@
       }
       html += "</div>";
       modalHoodContent.innerHTML = html;
+      const copyInterfaceBtn = document.getElementById("copy-interface");
+      if (copyInterfaceBtn && item.snippet) {
+        copyInterfaceBtn.addEventListener("click", function () {
+          copyText(item.snippet)
+            .then(function () {
+              showToast("Copied sanitized interface contract", true);
+            })
+            .catch(function () {
+              showToast("Clipboard copy failed — select the interface manually", false);
+            });
+        });
+      }
     }
 
     function openModal(item, triggerEl) {
@@ -502,6 +749,36 @@
     modalTabHood.addEventListener("click", function () {
       setModalTab("hood");
     });
+    [modalTabVideo, modalTabHood].forEach(function (tab, index, tabs) {
+      tab.addEventListener("keydown", function (ev) {
+        let nextIndex = null;
+        if (ev.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        if (ev.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        if (ev.key === "Home") nextIndex = 0;
+        if (ev.key === "End") nextIndex = tabs.length - 1;
+        if (nextIndex === null) return;
+        ev.preventDefault();
+        setModalTab(nextIndex === 0 ? "video" : "hood");
+        tabs[nextIndex].focus();
+      });
+    });
+    if (modalCopyLink) {
+      modalCopyLink.addEventListener("click", function () {
+        if (!currentShowcase) return;
+        const canonical = document.querySelector('link[rel="canonical"]');
+        const url = new URL(canonical ? canonical.href : "https://aveloy.github.io/");
+        url.search = "";
+        url.hash = "";
+        url.searchParams.set("showcase", currentShowcase.id);
+        copyText(url.href)
+          .then(function () {
+            showToast("Copied showcase link", true);
+          })
+          .catch(function () {
+            showToast("Clipboard copy failed — use the address bar instead", false);
+          });
+      });
+    }
     modalClose.addEventListener("click", closeModal);
     modalBackdrop.addEventListener("click", function (ev) {
       if (ev.target === modalBackdrop) closeModal();
@@ -560,6 +837,27 @@
       });
     }
 
+    function useNextThumbnail(img) {
+      const currentIndex = Number(img.getAttribute("data-thumbnail-index")) || 0;
+      const nextIndex = currentIndex + 1;
+      const youtubeId = img.getAttribute("data-youtube-id");
+      if (!youtubeId || nextIndex >= thumbnailVariants.length) return;
+      img.setAttribute("data-thumbnail-index", String(nextIndex));
+      img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(youtubeId) + "/" + thumbnailVariants[nextIndex];
+    }
+
+    function bindThumbnailFallback(img) {
+      img.addEventListener("error", function () {
+        useNextThumbnail(img);
+      });
+      img.addEventListener("load", function () {
+        if (img.naturalWidth <= 120) useNextThumbnail(img);
+      });
+      if (img.complete && img.naturalWidth > 0 && img.naturalWidth <= 120) {
+        useNextThumbnail(img);
+      }
+    }
+
     function renderGrid() {
       const visible =
         activeFilter === "All"
@@ -597,9 +895,11 @@
             '<div class="thumb-wrap">' +
             '<img src="https://i.ytimg.com/vi/' +
             escapeHtml(item.youtubeId) +
-            '/hqdefault.jpg" alt="' +
+            '/maxresdefault.jpg" data-youtube-id="' +
+            escapeHtml(item.youtubeId) +
+            '" data-thumbnail-index="0" alt="' +
             escapeHtml(item.title) +
-            ' showcase thumbnail" loading="lazy" width="480" height="360" />' +
+            ' showcase thumbnail" loading="lazy" width="1280" height="720" />' +
             '<span class="play-badge">&#9654; Demo &amp; Notes</span>' +
             "</div>" +
             '<div class="pad">' +
@@ -621,6 +921,7 @@
         })
         .join("");
 
+      grid.querySelectorAll(".thumb-wrap img").forEach(bindThumbnailFallback);
       grid.querySelectorAll(".showcase-card").forEach(function (cardBtn) {
         cardBtn.addEventListener("click", function () {
           const id = cardBtn.getAttribute("data-showcase-id");
@@ -635,6 +936,11 @@
     renderFilters();
     renderGrid();
     clearIframe();
+    const requestedShowcaseId = new URLSearchParams(window.location.search).get("showcase");
+    const requestedShowcase = showcases.find(function (item) {
+      return item.id === requestedShowcaseId;
+    });
+    if (requestedShowcase) openModal(requestedShowcase, null);
   }
 
   /* AI-Code Rescue Interactive Diff Viewer */
@@ -643,17 +949,22 @@
     const detailEl = document.getElementById("callout-detail");
     const beforeContainer = document.getElementById("diff-before-code");
     const afterContainer = document.getElementById("diff-after-code");
+    const beforeCount = document.getElementById("diff-before-count");
+    const afterCount = document.getElementById("diff-after-count");
     const diffGrid = document.getElementById("diff-grid");
     const copyAfterBtn = document.getElementById("copy-after-luau");
     const mobileToggleBtns = document.querySelectorAll("[data-diff-view]");
+    const scenarioTabs = Array.prototype.slice.call(document.querySelectorAll("[data-rescue-scenario]"));
+    const scenarioPanel = document.getElementById("rescue-scenario-panel");
 
     if (!pinBar || !detailEl || !beforeContainer || !afterContainer || !diffGrid) return;
 
+    let activeScenario = RESCUE_SCENARIOS[0];
     let activeCalloutId = 1;
 
     function findPinForLine(pane, lineNo) {
-      for (let i = 0; i < DIFF_CALLOUTS.length; i += 1) {
-        const c = DIFF_CALLOUTS[i];
+      for (let i = 0; i < activeScenario.callouts.length; i += 1) {
+        const c = activeScenario.callouts[i];
         const lines = pane === "before" ? c.beforeLines : c.afterLines;
         if (lines.indexOf(lineNo) !== -1) return c.id;
       }
@@ -662,7 +973,7 @@
 
     function renderCodePane(container, source, pane) {
       const lines = source.split("\n");
-      const activeCallout = DIFF_CALLOUTS.find(function (c) {
+      const activeCallout = activeScenario.callouts.find(function (c) {
         return c.id === activeCalloutId;
       });
       const highlightSet = new Set(
@@ -707,7 +1018,7 @@
     }
 
     function renderCalloutBar() {
-      pinBar.innerHTML = DIFF_CALLOUTS.map(function (c) {
+      pinBar.innerHTML = activeScenario.callouts.map(function (c) {
         const active = c.id === activeCalloutId;
         return (
           '<button type="button" class="callout-pin-btn' +
@@ -736,7 +1047,7 @@
     }
 
     function renderCalloutDetail() {
-      const c = DIFF_CALLOUTS.find(function (item) {
+      const c = activeScenario.callouts.find(function (item) {
         return item.id === activeCalloutId;
       });
       if (!c) return;
@@ -759,9 +1070,46 @@
       activeCalloutId = id;
       renderCalloutBar();
       renderCalloutDetail();
-      renderCodePane(beforeContainer, BEFORE_LUAU, "before");
-      renderCodePane(afterContainer, AFTER_LUAU, "after");
+      renderCodePane(beforeContainer, activeScenario.before, "before");
+      renderCodePane(afterContainer, activeScenario.after, "after");
+      if (beforeCount) beforeCount.textContent = activeScenario.before.split("\n").length + " lines";
+      if (afterCount) afterCount.textContent = activeScenario.after.split("\n").length + " lines";
     }
+
+    function selectScenario(id, focusTab) {
+      const scenario = RESCUE_SCENARIOS.find(function (item) {
+        return item.id === id;
+      });
+      if (!scenario) return;
+      activeScenario = scenario;
+      activeCalloutId = 1;
+      scenarioTabs.forEach(function (tab) {
+        const selected = tab.getAttribute("data-rescue-scenario") === id;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected) {
+          if (scenarioPanel) scenarioPanel.setAttribute("aria-labelledby", tab.id);
+          if (focusTab) tab.focus();
+        }
+      });
+      selectCallout(1);
+    }
+
+    scenarioTabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () {
+        selectScenario(tab.getAttribute("data-rescue-scenario"), false);
+      });
+      tab.addEventListener("keydown", function (ev) {
+        let nextIndex = null;
+        if (ev.key === "ArrowRight") nextIndex = (index + 1) % scenarioTabs.length;
+        if (ev.key === "ArrowLeft") nextIndex = (index - 1 + scenarioTabs.length) % scenarioTabs.length;
+        if (ev.key === "Home") nextIndex = 0;
+        if (ev.key === "End") nextIndex = scenarioTabs.length - 1;
+        if (nextIndex === null) return;
+        ev.preventDefault();
+        selectScenario(scenarioTabs[nextIndex].getAttribute("data-rescue-scenario"), true);
+      });
+    });
 
     mobileToggleBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -777,9 +1125,9 @@
 
     if (copyAfterBtn) {
       copyAfterBtn.addEventListener("click", function () {
-        copyText(AFTER_LUAU)
+        copyText(activeScenario.after)
           .then(function () {
-            showToast("Copied hardened After Luau script", true);
+            showToast("Copied After script: " + activeScenario.label, true);
           })
           .catch(function () {
             showToast("Clipboard copy failed — select code manually", false);
@@ -861,8 +1209,7 @@
     const STUDIO_SERVICES = [
       "Full Game-Loop Architecture & Refactor",
       "Codebase Security & Performance Audit",
-      "Ongoing Maintenance & Retainer",
-      "Ongoing Engineering Retainer"
+      "Ongoing Maintenance & Retainer"
     ];
     const QUICK_PRESETS = [40, 60, 100, 150, 350];
     const STUDIO_PRESETS = [150, 350, 500, 1000, 2500];
@@ -873,7 +1220,7 @@
     function defaultUsdForService(value) {
       if (value === "Codebase Security & Performance Audit") return 150;
       if (value === "Full Game-Loop Architecture & Refactor") return 350;
-      if (value === "Ongoing Maintenance & Retainer" || value === "Ongoing Engineering Retainer") return 250;
+      if (value === "Ongoing Maintenance & Retainer") return 250;
       return null;
     }
 
@@ -892,9 +1239,26 @@
 
     function applyAuditPrefill() {
       const matchedFlags = getAuditPrefillFlags(window.location.search);
+      const params = new URLSearchParams(window.location.search);
+      const isCleanAudit = params.get("from") === "audit" && params.get("flags") === "clean";
       const tipEl = document.getElementById("qb-audit-tip");
       if (tipEl) tipEl.hidden = true;
-      if (!matchedFlags.length || !notesEl) return;
+      if (!matchedFlags.length || !notesEl) {
+        if (isCleanAudit && notesEl) {
+          notesEl.value = "Preventative review requested: all 6 self-audit checks marked Protected (0 flags). Review for gaps not covered by the checklist.";
+          serviceEl.value = "Codebase Security & Performance Audit";
+          showServiceTrack("studio", false);
+          usdEl.value = "150";
+          lastAutoUsd = 150;
+          usdUserTyped = false;
+          if (tipEl) {
+            tipEl.textContent = "0 flags across all 6 checks. This brief requests a preventative review.";
+            tipEl.hidden = false;
+          }
+          showToast("Loaded your clean self-audit as a preventative-review brief.", true);
+        }
+        return;
+      }
 
       const noteLines = ["Self-audit findings to review:"];
       matchedFlags.forEach(function (key) {

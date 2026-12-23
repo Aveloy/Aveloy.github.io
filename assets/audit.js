@@ -50,6 +50,7 @@
   const findingsEl = document.getElementById("audit-findings");
   const copyBtn = document.getElementById("audit-copy");
   const sendLink = document.getElementById("audit-send");
+  const sendCue = document.getElementById("audit-send-cue");
   const resetBtn = document.getElementById("audit-reset");
   const toast = document.getElementById("toast");
   if (!form || !scoreEl || !bandEl || !findingsEl || !copyBtn || !sendLink || !resetBtn) return;
@@ -213,7 +214,21 @@
       meterEl.setAttribute("aria-valuenow", String(score));
       meterEl.setAttribute("aria-valuetext", score + " out of 12, " + band.label);
     }
-    sendLink.setAttribute("href", "../?from=audit&flags=" + flaggedKeys.join(",") + "#contact");
+    if (sendCue) sendCue.hidden = true;
+    if (answered === CHECKS.length && flaggedKeys.length === 0) {
+      sendLink.textContent = "0 Flags — Request Preventative Review →";
+      sendLink.setAttribute("href", "../?from=audit&flags=clean#contact");
+    } else if (answered < CHECKS.length && flaggedKeys.length === 0) {
+      sendLink.textContent = "Complete All 6 Checks to Continue →";
+      sendLink.setAttribute("href", "#audit-form");
+      if (sendCue) {
+        sendCue.textContent = "No findings are sent yet. Answer all six checks to build a complete quote brief.";
+        sendCue.hidden = false;
+      }
+    } else {
+      sendLink.textContent = "Send Findings to Quote Builder →";
+      sendLink.setAttribute("href", "../?from=audit&flags=" + flaggedKeys.join(",") + "#contact");
+    }
     renderFindings(results);
     currentReport = buildReport(results, score, band, answered);
   }

@@ -31,7 +31,30 @@ window.QUEUE_SHOWCASES = [
       "Player leave/disconnect and mid-raid death cleanup ensure stale participants do not stall active raid progression.",
       "Entry and objective remote requests validate player eligibility and current raid state before mutating currency."
     ],
-    snippet: null
+    snippet: [
+      "--!strict",
+      "export type RaidState = \"Lobby\" | \"Starting\" | \"Active\" | \"Resolving\"",
+      "export type RaidSnapshot = {",
+      "\tstate: RaidState,",
+      "\traidId: string,",
+      "\trewardGranted: boolean,",
+      "}",
+      "local transitions: { [RaidState]: { [RaidState]: boolean } } = {",
+      "\tLobby = { Starting = true },",
+      "\tStarting = { Active = true, Lobby = true },",
+      "\tActive = { Resolving = true, Lobby = true },",
+      "\tResolving = { Lobby = true },",
+      "}",
+      "export type RaidService = {",
+      "\tgetSnapshot: (player: Player, raidId: string) -> RaidSnapshot?,",
+      "\trequestStart: (player: Player, raidId: string) -> (boolean, string),",
+      "\trequestLeave: (player: Player, raidId: string) -> boolean,",
+      "}",
+      "local function canTransition(from: RaidState, to: RaidState): boolean",
+      "\treturn transitions[from][to] == true",
+      "end",
+      "return { canTransition = canTransition }"
+    ].join("\n")
   },
   {
     id: "devil-trigger-progression",
@@ -52,7 +75,29 @@ window.QUEUE_SHOWCASES = [
       "Character respawn and form-exit cleanup restore base stats safely so transformation buffs do not linger across deaths.",
       "Out-of-order requests attempting to skip prerequisites (e.g., jumping straight to a locked stage) are rejected server-side."
     ],
-    snippet: null
+    snippet: [
+      "--!strict",
+      "export type Form = \"Base\" | \"DevilTrigger\" | \"SinDevilTrigger\"",
+      "export type FormSnapshot = {",
+      "\tform: Form,",
+      "\tunlocked: { [Form]: boolean },",
+      "\trevision: number,",
+      "}",
+      "local transitions: { [Form]: { [Form]: boolean } } = {",
+      "\tBase = { DevilTrigger = true },",
+      "\tDevilTrigger = { Base = true, SinDevilTrigger = true },",
+      "\tSinDevilTrigger = { DevilTrigger = true, Base = true },",
+      "}",
+      "export type TransformationService = {",
+      "\tgetSnapshot: (player: Player) -> FormSnapshot,",
+      "\trequestForm: (player: Player, form: Form) -> (boolean, string),",
+      "\tresetForRespawn: (player: Player) -> (),",
+      "}",
+      "local function canTransition(from: Form, to: Form): boolean",
+      "\treturn transitions[from][to] == true",
+      "end",
+      "return { canTransition = canTransition }"
+    ].join("\n")
   },
   {
     id: "mission-quest-system",
@@ -73,7 +118,33 @@ window.QUEUE_SHOWCASES = [
       "Touch-friendly button sizing and layout anchoring avoid overlapping default mobile movement and jump controls.",
       "Guards objective progress events against stale mission IDs after a quest has already completed or been cancelled."
     ],
-    snippet: null
+    snippet: [
+      "--!strict",
+      "export type MissionState = \"Available\" | \"Active\" | \"Ready\" | \"Completed\" | \"Cancelled\"",
+      "export type Mission = {",
+      "\tid: string,",
+      "\tkind: \"Recon\" | \"Delivery\" | \"Bounty\",",
+      "\tstate: MissionState,",
+      "\tprogress: number,",
+      "\ttarget: number,",
+      "}",
+      "local transitions: { [MissionState]: { [MissionState]: boolean } } = {",
+      "\tAvailable = { Active = true },",
+      "\tActive = { Ready = true, Cancelled = true },",
+      "\tReady = { Completed = true, Cancelled = true },",
+      "\tCompleted = {},",
+      "\tCancelled = { Available = true },",
+      "}",
+      "export type MissionService = {",
+      "\taccept: (player: Player, missionId: string) -> (boolean, string),",
+      "\tabandon: (player: Player, missionId: string) -> boolean,",
+      "\tturnIn: (player: Player, missionId: string) -> (boolean, string),",
+      "}",
+      "local function canTransition(from: MissionState, to: MissionState): boolean",
+      "\treturn transitions[from][to] == true",
+      "end",
+      "return { canTransition = canTransition }"
+    ].join("\n")
   },
   {
     id: "progression-system-revised",
@@ -94,7 +165,31 @@ window.QUEUE_SHOWCASES = [
       "Guards against invalid or negative delta inputs before updating player progression state.",
       "Isolates profile read/write hooks so future content additions do not break existing player advancement records."
     ],
-    snippet: null
+    snippet: [
+      "--!strict",
+      "export type ProgressionState = \"Loading\" | \"Ready\" | \"Applying\" | \"Closed\"",
+      "export type ProgressionSnapshot = {",
+      "\tstate: ProgressionState,",
+      "\ttier: number,",
+      "\texperience: number,",
+      "\trevision: number,",
+      "}",
+      "local transitions: { [ProgressionState]: { [ProgressionState]: boolean } } = {",
+      "\tLoading = { Ready = true, Closed = true },",
+      "\tReady = { Applying = true, Closed = true },",
+      "\tApplying = { Ready = true, Closed = true },",
+      "\tClosed = {},",
+      "}",
+      "export type ProgressionService = {",
+      "\tgetSnapshot: (player: Player) -> ProgressionSnapshot?,",
+      "\tapplyExperience: (player: Player, delta: number) -> (boolean, string),",
+      "\tclose: (player: Player) -> (),",
+      "}",
+      "local function canTransition(from: ProgressionState, to: ProgressionState): boolean",
+      "\treturn transitions[from][to] == true",
+      "end",
+      "return { canTransition = canTransition }"
+    ].join("\n")
   },
   {
     id: "skill-stat-tree",
@@ -115,7 +210,31 @@ window.QUEUE_SHOWCASES = [
       "Blocks unlocking downstream branch nodes if parent prerequisites are missing from server-side player state.",
       "Guards against malformed or unknown node IDs passed over remote events."
     ],
-    snippet: null
+    snippet: [
+      "--!strict",
+      "export type UnlockState = \"Idle\" | \"Validating\" | \"Committed\" | \"Rejected\"",
+      "export type SkillNode = {",
+      "\tid: string,",
+      "\tprerequisites: { string },",
+      "\tmaxRank: number,",
+      "\tpointCost: number,",
+      "}",
+      "local transitions: { [UnlockState]: { [UnlockState]: boolean } } = {",
+      "\tIdle = { Validating = true },",
+      "\tValidating = { Committed = true, Rejected = true },",
+      "\tCommitted = { Idle = true },",
+      "\tRejected = { Idle = true },",
+      "}",
+      "export type SkillTreeService = {",
+      "\tgetNode: (nodeId: string) -> SkillNode?,",
+      "\trequestUnlock: (player: Player, nodeId: string) -> (boolean, string),",
+      "\tgetRank: (player: Player, nodeId: string) -> number,",
+      "}",
+      "local function canTransition(from: UnlockState, to: UnlockState): boolean",
+      "\treturn transitions[from][to] == true",
+      "end",
+      "return { canTransition = canTransition }"
+    ].join("\n")
   },
   {
     id: "shinobi-gauntlet-event",
@@ -136,6 +255,31 @@ window.QUEUE_SHOWCASES = [
       "Prevents late or duplicate join requests from disrupting an in-progress battle round.",
       "Guards arena cleanup and event connections so repeated event cycles do not leak listeners."
     ],
-    snippet: null
+    snippet: [
+      "--!strict",
+      "export type EventState = \"Lobby\" | \"Countdown\" | \"Round\" | \"Intermission\" | \"Cleanup\"",
+      "export type EventSnapshot = {",
+      "\tstate: EventState,",
+      "\tround: number,",
+      "\tparticipantCount: number,",
+      "\trevision: number,",
+      "}",
+      "local transitions: { [EventState]: { [EventState]: boolean } } = {",
+      "\tLobby = { Countdown = true },",
+      "\tCountdown = { Round = true, Cleanup = true },",
+      "\tRound = { Intermission = true, Cleanup = true },",
+      "\tIntermission = { Round = true, Cleanup = true },",
+      "\tCleanup = { Lobby = true },",
+      "}",
+      "export type GauntletService = {",
+      "\tgetSnapshot: (player: Player) -> EventSnapshot,",
+      "\trequestJoin: (player: Player) -> (boolean, string),",
+      "\trequestLeave: (player: Player) -> boolean,",
+      "}",
+      "local function canTransition(from: EventState, to: EventState): boolean",
+      "\treturn transitions[from][to] == true",
+      "end",
+      "return { canTransition = canTransition }"
+    ].join("\n")
   }
 ];

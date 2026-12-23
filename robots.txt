@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aveloy.github.io/sitemap.xml

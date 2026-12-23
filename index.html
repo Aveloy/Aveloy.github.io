@@ -98,8 +98,54 @@
                 "priceCurrency": "USD",
                 "minPrice": 60
               }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Codebase Security & Performance Audit"
+              },
+              "priceCurrency": "USD",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "priceCurrency": "USD",
+                "minPrice": 150
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Full Game-Loop Architecture & Refactor"
+              },
+              "priceCurrency": "USD",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "priceCurrency": "USD",
+                "minPrice": 350
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Ongoing Maintenance & Retainer"
+              }
             }
           ]
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://aveloy.github.io/audit/#webpage",
+        "name": "5-Minute Roblox Exploit & Lag Self-Audit",
+        "description": "Private, browser-only checklist for six Roblox security and performance risks.",
+        "url": "https://aveloy.github.io/audit/",
+        "isAccessibleForFree": true,
+        "about": {
+          "@type": "Service",
+          "serviceType": "Roblox security and performance self-check",
+          "provider": { "@id": "https://aveloy.github.io/#queue" }
         }
       }
     ]
@@ -182,7 +228,7 @@
 
         <div class="service-panel" id="panel-indie" role="tabpanel" aria-labelledby="tab-indie">
           <div class="grid-3">
-            <article class="card pad">
+            <a class="card pad quote-service-card" href="#contact" data-quote-service="Bug Fix &amp; AI-Code Rescue">
               <h3>Bug Fix &amp; AI-Code Rescue</h3>
               <div class="price">$40+ <span class="price-note">(~10.5k R$)</span></div>
               <p>Broken scripts, desyncs, lag, or tangled AI code? I'll find the cause, fix it, and lock down exposed remotes.</p>
@@ -191,8 +237,9 @@
                 <li>Fixes that fit your existing systems</li>
                 <li>24–72h turnaround on small scopes</li>
               </ul>
-            </article>
-            <article class="card pad">
+              <span class="card-cta-hint">Build a quote &rarr;</span>
+            </a>
+            <a class="card pad quote-service-card" href="#contact" data-quote-service="Gameplay &amp; Core System (Quests / Trees / Raids)">
               <h3>Gameplay &amp; Core Systems</h3>
               <div class="price">$60–$350+ <span class="price-note">(DevEx)</span></div>
               <p>Features built to plug into your current framework and UI, not a black-box script dump.</p>
@@ -201,8 +248,9 @@
                 <li>Quests, Skill Trees, Raids, Progression: $150–$350+</li>
                 <li>Delivered via .rbxm/.rbxl or GitHub PR (Rojo/Argon)</li>
               </ul>
-            </article>
-            <article class="card pad">
+              <span class="card-cta-hint">Build a quote &rarr;</span>
+            </a>
+            <a class="card pad quote-service-card" href="#contact" data-quote-service="Discord Bot / Automation">
               <h3>Discord Bots &amp; Retainers</h3>
               <div class="price">$60+ / Custom</div>
               <p>Discord tools for your community, or steady part-time scripting help for your game.</p>
@@ -211,14 +259,15 @@
                 <li>Weekly/monthly maintenance &amp; live bug fixes</li>
                 <li>Tested in Studio before delivery, no raw AI dumps</li>
               </ul>
-            </article>
+              <span class="card-cta-hint">Build a quote &rarr;</span>
+            </a>
           </div>
         </div>
 
         <div class="service-panel" id="panel-studio" role="tabpanel" aria-labelledby="tab-studio" hidden>
           <p class="sub studio-sub">Just need one bug fixed or a small feature? Small tasks start at $40 under Quick Sprints.</p>
           <div class="grid-3">
-            <a class="card pad studio-service-card" href="#contact" data-quote-service="Codebase Security &amp; Performance Audit">
+            <a class="card pad quote-service-card" href="#contact" data-quote-service="Codebase Security &amp; Performance Audit">
               <h3>Codebase Security &amp; Performance Audit</h3>
               <div class="price price-custom">Starting at $150+</div>
               <p class="studio-scope">Single-script fixes start at $40+ under Quick Sprints.</p>
@@ -230,7 +279,7 @@
               </ul>
               <span class="card-cta-hint">Build a quote &rarr;</span>
             </a>
-            <a class="card pad studio-service-card" href="#contact" data-quote-service="Full Game-Loop Architecture &amp; Refactor">
+            <a class="card pad quote-service-card" href="#contact" data-quote-service="Full Game-Loop Architecture &amp; Refactor">
               <h3>Full Game-Loop Architecture &amp; Refactor</h3>
               <div class="price price-custom">Custom / Milestone</div>
               <p class="studio-scope">Typical range: $350–$2,000+ by system count</p>
@@ -242,7 +291,7 @@
               </ul>
               <span class="card-cta-hint">Build a quote &rarr;</span>
             </a>
-            <a class="card pad studio-service-card" href="#contact" data-quote-service="Ongoing Maintenance &amp; Retainer">
+            <a class="card pad quote-service-card" href="#contact" data-quote-service="Ongoing Maintenance &amp; Retainer">
               <h3>Ongoing Maintenance &amp; Retainer</h3>
               <div class="price price-custom">Flexible / Custom</div>
               <p class="studio-scope">Small weekly patch packs or ongoing sprints, quoted flat.</p>
@@ -262,12 +311,18 @@
         <div class="section-head">
           <div>
             <h2 id="rescue-heading">AI-Code Rescue: Before vs. After</h2>
-            <p class="sub">Click a numbered pin or highlighted line to see an exploitable remote handler next to a hardened <code>--!strict</code> rewrite.</p>
+            <p class="sub">Choose a scenario, then click a numbered pin or highlighted line to compare risky code with its hardened rewrite.</p>
           </div>
           <button type="button" class="btn btn-sm" id="copy-after-luau">Copy After Script</button>
         </div>
 
-        <div class="rescue-shell">
+        <div class="rescue-scenario-tabs" role="tablist" aria-label="AI-code rescue scenarios">
+          <button type="button" class="rescue-scenario-tab" id="tab-rescue-remote" role="tab" aria-selected="true" aria-controls="rescue-scenario-panel" tabindex="0" data-rescue-scenario="remote">Exploitable Remote</button>
+          <button type="button" class="rescue-scenario-tab" id="tab-rescue-datastore" role="tab" aria-selected="false" aria-controls="rescue-scenario-panel" tabindex="-1" data-rescue-scenario="datastore">DataStore Double-Payout</button>
+          <button type="button" class="rescue-scenario-tab" id="tab-rescue-connections" role="tab" aria-selected="false" aria-controls="rescue-scenario-panel" tabindex="-1" data-rescue-scenario="connections">Connection Leak &amp; wait() Race</button>
+        </div>
+
+        <div class="rescue-shell" id="rescue-scenario-panel" role="tabpanel" aria-labelledby="tab-rescue-remote">
           <div class="rescue-toolbar">
             <div class="callout-bar" id="callout-pins" role="group" aria-label="Security and refactor callout pins"></div>
           </div>
@@ -283,7 +338,7 @@
             <div class="diff-pane" data-pane="before">
               <div class="diff-pane-head">
                 <span class="pane-label"><span class="dot-red" aria-hidden="true"></span> Before: Unvalidated / Leaking</span>
-                <span style="color:var(--muted);font-family:var(--mono);font-size:11.5px;">24 lines</span>
+                <span id="diff-before-count" style="color:var(--muted);font-family:var(--mono);font-size:11.5px;">24 lines</span>
               </div>
               <div class="code-scroll" id="diff-before-code" role="region" aria-label="Before Luau code example"></div>
             </div>
@@ -291,7 +346,7 @@
             <div class="diff-pane" data-pane="after">
               <div class="diff-pane-head">
                 <span class="pane-label"><span class="dot-green" aria-hidden="true"></span> After: Hardened Luau (--!strict)</span>
-                <span style="color:var(--muted);font-family:var(--mono);font-size:11.5px;">71 lines</span>
+                <span id="diff-after-count" style="color:var(--muted);font-family:var(--mono);font-size:11.5px;">71 lines</span>
               </div>
               <div class="code-scroll" id="diff-after-code" role="region" aria-label="After Luau code example"></div>
             </div>
@@ -481,8 +536,8 @@
       </div>
 
       <div class="modal-tabs" role="tablist" aria-label="Showcase details tabs">
-        <button type="button" class="modal-tab" id="tab-video" role="tab" aria-selected="true" aria-controls="panel-video">Video Demo</button>
-        <button type="button" class="modal-tab" id="tab-hood" role="tab" aria-selected="false" aria-controls="panel-hood">Under the Hood</button>
+        <button type="button" class="modal-tab" id="tab-video" role="tab" aria-selected="true" aria-controls="panel-video" tabindex="0">Video Demo</button>
+        <button type="button" class="modal-tab" id="tab-hood" role="tab" aria-selected="false" aria-controls="panel-hood" tabindex="-1">Under the Hood</button>
       </div>
 
       <div class="modal-body">
@@ -508,7 +563,10 @@
 
       <div class="modal-foot">
         <div class="tags" id="modal-tags" style="margin-top:0;"></div>
-        <a class="btn btn-sm" id="modal-youtube-link" href="https://www.youtube.com/" target="_blank" rel="noopener">Open on YouTube &#8599;</a>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-sm" id="modal-copy-link">Copy Link</button>
+          <a class="btn btn-sm" id="modal-youtube-link" href="https://www.youtube.com/" target="_blank" rel="noopener">Open on YouTube &#8599;</a>
+        </div>
       </div>
     </div>
   </div>
