@@ -203,13 +203,14 @@
     "\tif not player then return Enum.ProductPurchaseDecision.NotProcessedYet end",
     "\tlocal alreadyProcessed = false",
     "\tlocal ok, err = pcall(function()",
-    "\t\tstore:UpdateAsync(\"player_\" .. receiptInfo.PlayerId, function(data: SaveData?): SaveData",
-    "\t\t\tlocal nextData = data or { coins = 0, receipts = {} }",
+    "\t\tstore:UpdateAsync(\"player_\" .. receiptInfo.PlayerId, function(data: SaveData?): SaveData?",
+    "\t\t\talreadyProcessed = false",
+    "\t\t\tlocal nextData: SaveData = data or { coins = 0, receipts = {} }",
     "\t\t\tif nextData.receipts[receiptInfo.PurchaseId] then",
     "\t\t\t\talreadyProcessed = true",
-    "\t\t\t\treturn nextData",
+    "\t\t\t\t-- [1] Reset on retry; return nil to skip duplicate write",
+    "\t\t\t\treturn nil",
     "\t\t\tend",
-    "\t\t\t-- [1] Never yield: commit the PurchaseId ledger and reward together",
     "\t\t\tnextData.receipts[receiptInfo.PurchaseId] = true",
     "\t\t\tnextData.coins += GRANT",
     "\t\t\treturn nextData",
@@ -276,7 +277,7 @@
     "\tlastTouched[player] = now",
     "\ttask.spawn(function()",
     "\t\ttask.wait(1)",
-    "\t\tif not pad.Parent then return end",
+    "\t\tif not pad.Parent or not player.Parent then return end",
     "\t\tlocal stats = player:FindFirstChild(\"leaderstats\")",
     "\t\tlocal coins = stats and stats:FindFirstChild(\"Coins\")",
     "\t\tif coins and coins:IsA(\"IntValue\") then",
@@ -327,15 +328,15 @@
           title: "UpdateAsync transform commits data without yielding",
           body: "The Before script grants first and overwrites with `SetAsync`. The After script uses one non-yielding `UpdateAsync` transform to update the balance and receipt ledger together.",
           beforeLines: [9, 10, 12, 13],
-          afterLines: [22, 23, 29, 30, 31, 32, 33, 34]
+          afterLines: [22, 23, 24, 31, 32, 33, 34, 35]
         },
         {
           id: 2,
           shortLabel: "PurchaseId Ledger",
           title: "Receipt retries remain idempotent",
-          body: "A saved `PurchaseId` short-circuits duplicate transforms. The live balance changes only after a successful new save, so receipt retries do not grant the purchase twice.",
+          body: "A saved `PurchaseId` sets `alreadyProcessed` and returns `nil` to cancel redundant writes. The live balance changes only after a successful new save, so receipt retries do not grant the purchase twice.",
           beforeLines: [12, 13, 14],
-          afterLines: [25, 26, 27, 28, 39, 40, 41, 42, 43, 44, 45]
+          afterLines: [26, 27, 28, 29, 30, 40, 41, 42, 43, 44, 45, 46]
         },
         {
           id: 3,
@@ -343,7 +344,7 @@
           title: "Grant only after the save succeeds",
           body: "A failed save returns `NotProcessedYet`, allowing Roblox to retry. `PurchaseGranted` is returned only after `UpdateAsync` completes successfully.",
           beforeLines: [13, 14],
-          afterLines: [35, 36, 37, 38, 46]
+          afterLines: [36, 37, 38, 39, 47]
         }
       ]
     },
@@ -365,7 +366,7 @@
           id: 2,
           shortLabel: "Modern Task Timing",
           title: "task.wait() and task.spawn() replace legacy timing",
-          body: "The delayed reward uses `task.spawn()` and `task.wait(1)`, then checks that the pad still exists and uses guarded instances instead of blind indexing.",
+          body: "The delayed reward uses `task.spawn()` and `task.wait(1)`, then checks that the pad and player still exist and uses guarded instances instead of blind indexing.",
           beforeLines: [11, 12, 13, 14, 15],
           afterLines: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
         },
