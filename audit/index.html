@@ -5,14 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>5-Minute Roblox Exploit &amp; Lag Self-Audit | Queue</title>
   <meta name="description" content="Check six common Roblox exploit, DataStore, code-quality, connection-leak, and multiplayer lag risks in five minutes, then send prioritized findings to Queue's Quote Builder." />
-  <meta name="theme-color" content="#07080a" />
+  <meta name="theme-color" content="#07080b" />
   <link rel="canonical" href="https://aveloy.github.io/audit/" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-
-  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Queue Portfolio" />
@@ -35,44 +33,56 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
 
-  <div class="site-nav-shell">
-    <nav class="top-nav" aria-label="Primary navigation">
+  <div class="nav-shell">
+    <nav class="top-nav top-nav-compact" aria-label="Primary navigation">
       <a class="brand-mark" href="../index.html" aria-label="Queue homepage">
         <svg viewBox="0 0 64 64" aria-hidden="true">
-          <rect width="64" height="64" rx="12" fill="#07080a" stroke="#262b36" stroke-width="3"/>
-          <circle cx="30" cy="30" r="15" fill="none" stroke="#ff6b2c" stroke-width="6"/>
-          <path d="M37 37 L49 49" stroke="#34d399" stroke-width="6" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="audit-q-ring" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#818cf8"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="#0b0d14" stroke="rgba(255,255,255,0.14)" stroke-width="3"/>
+          <circle cx="30" cy="30" r="15" fill="none" stroke="url(#audit-q-ring)" stroke-width="6"/>
+          <path d="M38 38 L49 49" stroke="#34d399" stroke-width="6" stroke-linecap="round"/>
         </svg>
         <span>Queue</span>
       </a>
-      <div class="nav-links">
+      <div class="nav-links nav-links-always">
         <a href="../index.html">Home</a>
-        <a href="../index.html#work">Work</a>
-        <a href="../index.html#services">Rates</a>
+        <a href="../index.html#services">Services</a>
         <a href="../index.html#contact">Quote &amp; Contact</a>
       </div>
-      <a class="nav-cta" href="../index.html#contact">Hire / Quote</a>
     </nav>
   </div>
 
   <div class="container">
     <header class="hero audit-header">
-      <div class="status"><span class="dot dot-pulse" aria-hidden="true"></span> Free &middot; Private &middot; Runs in Your Browser</div>
-      <h1>5-Minute Roblox Exploit &amp; Lag Self-Audit</h1>
-      <p class="lead">Six checks for the build you're working on now. Get a live risk score and an ordered fix list you can copy, or send straight to my quote builder.</p>
-      <a class="audit-cta" href="../index.html">&larr; Back to Queue Portfolio</a>
+      <div class="hero-inner">
+        <div class="status"><span class="dot" aria-hidden="true"></span> Free &middot; Private &middot; Runs in Your Browser</div>
+        <h1 class="audit-h1">5-Minute Roblox Exploit &amp; Lag Self-Audit</h1>
+        <p class="lead">Six checks for the build you're working on now. Get a risk score and an ordered fix list you can copy, or send straight to my quote builder.</p>
+        <div class="cta-row">
+          <a class="btn btn-glass btn-sm" href="../index.html">&larr; Back to Queue</a>
+        </div>
+      </div>
 
-      <div class="proof-strip" aria-label="Audit details">
+      <div class="proof-strip proof-strip-3" aria-label="Audit details">
         <div class="proof-item">
+          <span class="proof-kicker">01 // COVERAGE</span>
           <span class="proof-value">6 focused checks</span>
           <span class="proof-label">Exploit, integrity, code, and lag risks</span>
         </div>
         <div class="proof-item">
+          <span class="proof-kicker">02 // SCORING</span>
           <span class="proof-value">12 points maximum</span>
           <span class="proof-label">Protected 0 &middot; Unsure 1 &middot; Exposed 2</span>
         </div>
         <div class="proof-item">
+          <span class="proof-kicker">03 // PRIVACY</span>
           <span class="proof-value">No data uploaded</span>
           <span class="proof-label">Answers stay in this browser tab</span>
         </div>
@@ -81,7 +91,7 @@
 
     <main id="main">
       <section aria-labelledby="checks-heading">
-        <div class="section-kicker">01 // DIAGNOSTIC CHECKLIST</div>
+        <span class="section-kicker">CHECKLIST // 01–06</span>
         <h2 id="checks-heading">Check Your Current Build</h2>
         <p class="sub">Pick the closest answer for each check. "Unsure / Partial" is fine: not knowing where remotes or saves are exposed is worth catching.</p>
 
@@ -149,9 +159,9 @@
       </section>
 
       <section class="audit-results" aria-labelledby="results-heading">
-        <div class="section-kicker">02 // RISK SNAPSHOT</div>
         <div class="audit-score-row">
           <div>
+            <span class="section-kicker">LIVE RESULTS</span>
             <h2 id="results-heading">Your Live Risk Snapshot</h2>
             <p class="sub" id="audit-progress">0 of 6 checks answered.</p>
           </div>
@@ -169,9 +179,9 @@
         </ol>
 
         <div class="audit-actions">
-          <button type="button" class="btn" id="audit-copy">Copy Audit Report</button>
+          <button type="button" class="btn btn-glass" id="audit-copy">Copy Audit Report</button>
           <a class="btn btn-primary" id="audit-send" href="../?from=audit&amp;flags=#contact">Send Findings to Quote Builder &rarr;</a>
-          <button type="button" class="btn" id="audit-reset">Reset Audit</button>
+          <button type="button" class="btn btn-glass" id="audit-reset">Reset Audit</button>
         </div>
         <p class="audit-disclaimer" id="audit-send-cue" aria-live="polite" hidden></p>
         <p class="audit-disclaimer">Want me to check it for you? Full codebase audits start at $150. Single-script fixes start at $40 under Quick Sprints.</p>
@@ -180,12 +190,10 @@
     </main>
 
     <footer>
-      <div class="footer-inner">
-        <span>&copy; 2026 Queue &middot; Self-Audit</span>
-        <span class="footer-links">
-          <a href="../index.html">Back to Portfolio</a>
-        </span>
-      </div>
+      <span>&copy; 2026 Queue &middot; Self-Audit</span>
+      <span class="footer-links">
+        <a href="../index.html">Back to the portfolio</a>
+      </span>
     </footer>
   </div>
 

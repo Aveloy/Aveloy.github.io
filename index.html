@@ -5,14 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Queue — Roblox Gameplay, Backend Systems &amp; Debug Specialist</title>
   <meta name="description" content="Queue — Roblox Luau scripter specializing in integrated gameplay systems, server-validated backend logic, AI-code rescue/debugging, and Discord automation bots." />
-  <meta name="theme-color" content="#07080a" />
+  <meta name="theme-color" content="#07080b" />
   <link rel="canonical" href="https://aveloy.github.io/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-
-  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- OpenGraph -->
   <meta property="og:type" content="website" />
@@ -159,116 +157,120 @@
 
   <link rel="stylesheet" href="./assets/styles.css" />
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
 
-  <div class="site-nav-shell">
+  <div class="nav-shell">
     <nav class="top-nav" aria-label="Primary navigation">
-      <a class="brand-mark" href="#top" id="top">
+      <a class="brand-mark" href="#top">
         <svg viewBox="0 0 64 64" aria-hidden="true">
-          <rect width="64" height="64" rx="12" fill="#07080a" stroke="#262b36" stroke-width="3"/>
-          <circle cx="30" cy="30" r="15" fill="none" stroke="#ff6b2c" stroke-width="6"/>
-          <path d="M37 37 L49 49" stroke="#34d399" stroke-width="6" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="nav-q-ring" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#818cf8"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="#0b0d14" stroke="rgba(255,255,255,0.14)" stroke-width="3"/>
+          <circle cx="30" cy="30" r="15" fill="none" stroke="url(#nav-q-ring)" stroke-width="6"/>
+          <path d="M38 38 L49 49" stroke="#34d399" stroke-width="6" stroke-linecap="round"/>
         </svg>
         <span>Queue</span>
       </a>
+
       <div class="nav-links">
-        <a href="#work">Work</a>
-        <a href="#services">Rates</a>
-        <a href="#rescue">Rescue Diff</a>
-        <a href="./audit/">Self-Audit</a>
+        <a href="#work">Showcases</a>
+        <a href="#services">Services</a>
+        <a href="#rescue">Rescue</a>
+        <a href="./audit/">Audit</a>
         <a href="#faq">FAQ</a>
-        <a href="https://github.com/Aveloy" target="_blank" rel="noopener">GitHub &#8599;</a>
+        <a href="#contact">Contact</a>
       </div>
-      <a class="nav-cta" href="#contact">Hire / Quote</a>
+
+      <div class="nav-end">
+        <button type="button" class="copy-pill nav-discord-pill" data-copy-discord aria-label="Copy Discord handle ave01">
+          <span><code>ave01</code></span>
+          <span class="copy-state">Copy</span>
+        </button>
+        <a class="nav-icon-link" href="https://github.com/Aveloy" target="_blank" rel="noopener" aria-label="GitHub profile Aveloy" title="GitHub: Aveloy">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
+          </svg>
+        </a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </nav>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+      <a href="#work">Showcases</a>
+      <a href="#services">Services &amp; Rates</a>
+      <a href="#rescue">AI-Code Rescue</a>
+      <a href="./audit/">5-Min Self-Audit</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Quote Builder &amp; Contact</a>
+      <a href="https://github.com/Aveloy" target="_blank" rel="noopener">GitHub (Aveloy) &#8599;</a>
+    </div>
   </div>
 
   <div class="container">
     <header class="hero">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="status"><span class="dot dot-pulse" aria-hidden="true"></span> Open for Commissions &amp; Bug-Fix Sprints</div>
-          <h1>Queue<span class="accent-dot">.</span></h1>
-          <p class="hero-subtitle">Server-authoritative Roblox systems &amp; Luau rescue.</p>
-          <p class="lead">
-            I engineer progression, quest, raid, and transformation systems that wire cleanly into your game—and refactor broken, laggy, or exploit-prone scripts (including AI-written code) into hardened <code>--!strict</code> Luau.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="#contact">Build Quote / Hire</a>
-            <a class="btn" href="#work">Watch Showcases</a>
-            <button type="button" class="copy-pill" data-copy-discord aria-label="Copy Discord handle ave01">
-              <span>Discord: <code>ave01</code></span>
-              <span class="copy-state">Copy</span>
-            </button>
-          </div>
+      <div class="hero-inner">
+        <div class="status"><span class="dot" aria-hidden="true"></span> Open for Commissions &amp; Bug-Fix Sprints</div>
+        <h1>Queue</h1>
+        <p class="hero-subtitle">Roblox Luau Scripter &amp; Backend Developer</p>
+        <p class="lead">
+          I build server-authoritative progression, quest, raid, and transformation systems—and rescue laggy or exploitable codebases, including AI-written scripts.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#work">&#9654; Watch Showcases</a>
+          <a class="btn btn-glass" href="#contact">Build Quote / Hire &rarr;</a>
         </div>
-
-        <aside class="hero-telemetry" aria-label="Developer profile specification">
-          <div class="telemetry-head">
-            <span class="telemetry-title">SPEC // ROBLOX BACKEND</span>
-            <span class="telemetry-live"><span class="dot" aria-hidden="true"></span> LIVE</span>
-          </div>
-          <dl class="telemetry-list">
-            <div class="telemetry-row">
-              <dt>Handle</dt>
-              <dd><code>Queue</code> / <code>ave01</code></dd>
-            </div>
-            <div class="telemetry-row">
-              <dt>GitHub</dt>
-              <dd><a href="https://github.com/Aveloy" target="_blank" rel="noopener">github.com/Aveloy &#8599;</a></dd>
-            </div>
-            <div class="telemetry-row">
-              <dt>Timezone</dt>
-              <dd>US Eastern (ET)</dd>
-            </div>
-            <div class="telemetry-row">
-              <dt>Sprints</dt>
-              <dd>24–72h turnaround</dd>
-            </div>
-            <div class="telemetry-row">
-              <dt>Delivery</dt>
-              <dd>.rbxm · Rojo · Argon · PR</dd>
-            </div>
-            <div class="telemetry-row">
-              <dt>Guarantee</dt>
-              <dd>Full code rights + 14d fixes</dd>
-            </div>
-          </dl>
-        </aside>
+        <p class="hero-identity">Discord: <code>ave01</code> &middot; GitHub: <code>Aveloy</code> &middot; US Eastern (ET)</p>
       </div>
 
       <div class="proof-strip" aria-label="Key delivery details">
         <div class="proof-item">
+          <span class="proof-kicker">01 // TRACK RECORD</span>
           <span class="proof-value">6+ Client Systems + Live Title</span>
-          <span class="proof-label">Commissioned loops &amp; published Roblox game</span>
+          <span class="proof-label">Commissioned loops &amp; published Roblox build</span>
         </div>
         <div class="proof-item">
+          <span class="proof-kicker">02 // ARCHITECTURE</span>
           <span class="proof-value">Server-Authoritative (--!strict)</span>
           <span class="proof-label">Validated remotes, DataStores &amp; leak-free teardown</span>
         </div>
         <div class="proof-item">
-          <span class="proof-value">Live Test Place Preview</span>
-          <span class="proof-label">Verify mechanics working before final payment</span>
+          <span class="proof-kicker">03 // TURNAROUND</span>
+          <span class="proof-value">24–72h Sprint Delivery</span>
+          <span class="proof-label">Test live in my place before final payment</span>
         </div>
         <div class="proof-item">
+          <span class="proof-kicker">04 // GUARANTEE</span>
           <span class="proof-value">Full Code Ownership</span>
-          <span class="proof-label">Never resold + 14-day in-scope bug-fix window</span>
+          <span class="proof-label">Clean handoff + 14-day in-scope bug-fix window</span>
         </div>
       </div>
     </header>
 
     <main id="main">
       <section id="work" aria-labelledby="work-heading" data-reveal>
-        <div class="section-kicker">01 // SELECTED WORK</div>
-        <h2 id="work-heading">Playable Proof &amp; Commission Showcases</h2>
-        <p class="sub">Join a live published build on Roblox, or click any showcase card to watch the demo and inspect architecture notes &amp; sanitized Luau interface contracts.</p>
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">01 // SELECTED WORK</span>
+            <h2 id="work-heading">Playable Proof &amp; Commission Showcases</h2>
+            <p class="sub">Join a live published build on Roblox, or inspect any client system demo with architecture notes and sanitized Luau interface contracts.</p>
+          </div>
+        </div>
 
         <article class="card featured-live-card" aria-label="Featured live Roblox game">
           <div class="featured-live-body">
             <div class="featured-live-kicker">
-              <span class="dot dot-pulse" aria-hidden="true"></span>
-              <span>Live on Roblox &middot; Solo Published Build</span>
+              <span class="dot" aria-hidden="true"></span>
+              <span>Featured Live Title &middot; Solo Published Build</span>
             </div>
             <h3>DON'T SQUEAK THE DUCK</h3>
             <p>
@@ -278,12 +280,12 @@
               <span class="tag">Published Game</span>
               <span class="tag">Server-Authoritative Loop</span>
               <span class="tag">Modular Luau</span>
-              <span class="tag">Solo Build</span>
+              <span class="tag">Place 114682485783047</span>
             </div>
           </div>
           <div class="featured-live-actions">
             <a class="btn btn-primary" href="https://www.roblox.com/games/114682485783047" target="_blank" rel="noopener">Play on Roblox &#8599;</a>
-            <a class="btn btn-sm" href="#contact">Commission a Similar Loop</a>
+            <a class="btn btn-glass btn-sm" href="#contact">Commission a Similar Loop</a>
           </div>
         </article>
 
@@ -307,19 +309,22 @@
       </section>
 
       <section id="services" aria-labelledby="services-heading" data-reveal>
-        <div class="section-kicker">02 // ENGAGEMENTS &amp; PRICING</div>
-        <h2 id="services-heading">Services &amp; Starting Rates</h2>
-        <p class="sub">Flat quotes based on scope and deadline. Server-side validation, clean module boundaries, and full code ownership come standard on every job.</p>
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">02 // ENGAGEMENTS</span>
+            <h2 id="services-heading">Services &amp; Starting Rates</h2>
+            <p class="sub">Flat quotes based on scope and deadline. Server-side validation, clean module boundaries, and full code ownership come standard on every job.</p>
+          </div>
+        </div>
 
         <div class="service-tabs" role="tablist" aria-label="Service tracks">
-          <button type="button" class="service-tab" id="tab-indie" role="tab" aria-selected="true" aria-controls="panel-indie" tabindex="0">Quick Sprints &amp; Indie Systems <span class="tab-price">$40+</span></button>
-          <button type="button" class="service-tab" id="tab-studio" role="tab" aria-selected="false" aria-controls="panel-studio" tabindex="-1">Studio Audits &amp; Refactors <span class="tab-price">$150+</span></button>
+          <button type="button" class="service-tab" id="tab-indie" role="tab" aria-selected="true" aria-controls="panel-indie" tabindex="0">Quick Sprints &amp; Indie Systems <span class="tab-price">($40+)</span></button>
+          <button type="button" class="service-tab" id="tab-studio" role="tab" aria-selected="false" aria-controls="panel-studio" tabindex="-1">Studio Audits &amp; Refactors <span class="tab-price">($150+)</span></button>
         </div>
 
         <div class="service-panel" id="panel-indie" role="tabpanel" aria-labelledby="tab-indie">
           <div class="grid-3">
             <a class="card pad quote-service-card" href="#contact" data-quote-service="Bug Fix &amp; AI-Code Rescue">
-              <span class="service-index">01</span>
               <h3>Bug Fix &amp; AI-Code Rescue</h3>
               <div class="price">$40+ <span class="price-note">(~10.5k R$)</span></div>
               <p>Broken scripts, desyncs, lag, or tangled AI code? I'll find the root cause, fix it, and lock down exposed remotes.</p>
@@ -331,7 +336,6 @@
               <span class="card-cta-hint">Build a quote &rarr;</span>
             </a>
             <a class="card pad quote-service-card" href="#contact" data-quote-service="Gameplay &amp; Core System (Quests / Trees / Raids)">
-              <span class="service-index">02</span>
               <h3>Gameplay &amp; Core Systems</h3>
               <div class="price">$60–$350+ <span class="price-note">(DevEx)</span></div>
               <p>Features built to plug into your current framework and UI, not a black-box script dump.</p>
@@ -343,7 +347,6 @@
               <span class="card-cta-hint">Build a quote &rarr;</span>
             </a>
             <a class="card pad quote-service-card" href="#contact" data-quote-service="Discord Bot / Automation">
-              <span class="service-index">03</span>
               <h3>Discord Bots &amp; Retainers</h3>
               <div class="price">$60+ / Custom</div>
               <p>Discord tools for your community, or steady part-time scripting help for your game.</p>
@@ -361,7 +364,6 @@
           <p class="sub studio-sub">Just need one bug fixed or a small feature? Small tasks start at $40 under Quick Sprints.</p>
           <div class="grid-3">
             <a class="card pad quote-service-card" href="#contact" data-quote-service="Codebase Security &amp; Performance Audit">
-              <span class="service-index">01</span>
               <h3>Codebase Security &amp; Performance Audit</h3>
               <div class="price price-custom">Starting at $150+</div>
               <p class="studio-scope">Single-script fixes start at $40+ under Quick Sprints.</p>
@@ -374,7 +376,6 @@
               <span class="card-cta-hint">Build a quote &rarr;</span>
             </a>
             <a class="card pad quote-service-card" href="#contact" data-quote-service="Full Game-Loop Architecture &amp; Refactor">
-              <span class="service-index">02</span>
               <h3>Full Game-Loop Architecture &amp; Refactor</h3>
               <div class="price price-custom">Custom / Milestone</div>
               <p class="studio-scope">Typical range: $350–$2,000+ by system count</p>
@@ -387,7 +388,6 @@
               <span class="card-cta-hint">Build a quote &rarr;</span>
             </a>
             <a class="card pad quote-service-card" href="#contact" data-quote-service="Ongoing Maintenance &amp; Retainer">
-              <span class="service-index">03</span>
               <h3>Ongoing Maintenance &amp; Retainer</h3>
               <div class="price price-custom">Flexible / Custom</div>
               <p class="studio-scope">Small weekly patch packs or ongoing sprints, quoted flat.</p>
@@ -404,15 +404,15 @@
       </section>
 
       <section id="rescue" aria-labelledby="rescue-heading" data-reveal>
-        <div class="section-kicker">03 // ENGINEERING PROOF</div>
         <div class="section-head">
           <div>
+            <span class="section-kicker">03 // ENGINEERING PROOF</span>
             <h2 id="rescue-heading">AI-Code Rescue: Before vs. After</h2>
             <p class="sub">Choose a scenario, then click a numbered pin or highlighted line to compare risky code with its hardened <code>--!strict</code> rewrite.</p>
           </div>
           <div class="rescue-actions">
-            <a class="btn btn-sm" href="./audit/">Free 5-Min Exploit Self-Audit &rarr;</a>
-            <button type="button" class="btn btn-sm" id="copy-after-luau">Copy After Script</button>
+            <a class="btn btn-glass btn-sm" href="./audit/">Free 5-Min Exploit Self-Audit &rarr;</a>
+            <button type="button" class="btn btn-glass btn-sm" id="copy-after-luau">Copy After Script</button>
           </div>
         </div>
 
@@ -438,7 +438,7 @@
             <div class="diff-pane" data-pane="before">
               <div class="diff-pane-head">
                 <span class="pane-label"><span class="dot-red" aria-hidden="true"></span> Before: Unvalidated / Leaking</span>
-                <span id="diff-before-count" style="color:var(--muted);font-family:var(--mono);font-size:11.5px;">24 lines</span>
+                <span id="diff-before-count" class="pane-lines">24 lines</span>
               </div>
               <div class="code-scroll" id="diff-before-code" role="region" aria-label="Before Luau code example"></div>
             </div>
@@ -446,7 +446,7 @@
             <div class="diff-pane" data-pane="after">
               <div class="diff-pane-head">
                 <span class="pane-label"><span class="dot-green" aria-hidden="true"></span> After: Hardened Luau (--!strict)</span>
-                <span id="diff-after-count" style="color:var(--muted);font-family:var(--mono);font-size:11.5px;">71 lines</span>
+                <span id="diff-after-count" class="pane-lines">71 lines</span>
               </div>
               <div class="code-scroll" id="diff-after-code" role="region" aria-label="After Luau code example"></div>
             </div>
@@ -455,9 +455,14 @@
       </section>
 
       <section id="stack" aria-labelledby="stack-heading" data-reveal>
-        <div class="section-kicker">04 // CAPABILITIES</div>
-        <h2 id="stack-heading">What I Build &amp; Engineering Stack</h2>
-        <p class="sub">Focused on server-authoritative Roblox gameplay architecture, clean handoffs, and modern Luau workflows.</p>
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">04 // CAPABILITIES</span>
+            <h2 id="stack-heading">What I Build &amp; Engineering Stack</h2>
+            <p class="sub">Focused on server-authoritative Roblox gameplay architecture, clean handoffs, and modern Luau workflows.</p>
+          </div>
+        </div>
+
         <div class="stack-grid">
           <div class="card pad stack-group">
             <h3>Systems I Build</h3>
@@ -488,9 +493,14 @@
       </section>
 
       <section id="faq" aria-labelledby="faq-heading" data-reveal>
-        <div class="section-kicker">05 // BUYER FAQ</div>
-        <h2 id="faq-heading">Common Questions</h2>
-        <p class="sub">Straight answers on ownership, AI code, testing, and how commissions run.</p>
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">05 // FAQ</span>
+            <h2 id="faq-heading">Common Questions</h2>
+            <p class="sub">Straight answers on ownership, AI code, testing, and how commissions run.</p>
+          </div>
+        </div>
+
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>Why hire a scripter when AI can write Luau?</summary>
@@ -516,9 +526,13 @@
       </section>
 
       <section id="contact" aria-labelledby="contact-heading" data-reveal>
-        <div class="section-kicker">06 // START A COMMISSION</div>
-        <h2 id="contact-heading">Quote Builder &amp; Contact</h2>
-        <p class="sub">Estimate USD or Robux at the standard DevEx rate (<strong>$0.0038/R$</strong>), copy a formatted brief, and send it to <strong>ave01</strong> on Discord.</p>
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">06 // START A PROJECT</span>
+            <h2 id="contact-heading">Quote Builder &amp; Contact</h2>
+            <p class="sub">Estimate USD or Robux at the standard DevEx rate (<strong>$0.0038/R$</strong>), copy a formatted brief, and send it to <strong>ave01</strong> on Discord.</p>
+          </div>
+        </div>
 
         <div class="contact-layout">
           <div class="builder-card">
@@ -634,29 +648,27 @@
               </div>
               <div class="contact-row">
                 <span><strong>GitHub</strong></span>
-                <a href="https://github.com/Aveloy" target="_blank" rel="noopener" class="mono-link">github.com/Aveloy &#8599;</a>
+                <a href="https://github.com/Aveloy" target="_blank" rel="noopener" class="meta-link">github.com/Aveloy &#8599;</a>
               </div>
               <div class="contact-row">
                 <span><strong>Live Build</strong></span>
-                <a href="https://www.roblox.com/games/114682485783047" target="_blank" rel="noopener" class="mono-link">Play on Roblox &#8599;</a>
+                <a href="https://www.roblox.com/games/114682485783047" target="_blank" rel="noopener" class="meta-link">Play on Roblox &#8599;</a>
               </div>
             </div>
 
-            <p style="font-size:13px;"><strong>Include in your DM:</strong> System summary, framework (Studio / Rojo / Argon / GitHub), budget, and deadline.</p>
+            <p class="dm-hint"><strong>Include in your DM:</strong> System summary, framework (Studio / Rojo / Argon / GitHub), budget, and deadline.</p>
           </aside>
         </div>
       </section>
     </main>
 
     <footer>
-      <div class="footer-inner">
-        <span>&copy; 2026 Queue &middot; Roblox Scripting, Debugging &amp; Automation</span>
-        <span class="footer-links">
-          <a href="https://github.com/Aveloy" target="_blank" rel="noopener">GitHub</a>
-          <a href="./audit/">5-Min Self-Audit</a>
-          <a href="#top">Back to Top &uarr;</a>
-        </span>
-      </div>
+      <span>&copy; 2026 Queue &middot; Roblox Scripting, Debugging &amp; Automation</span>
+      <span class="footer-links">
+        <a href="https://github.com/Aveloy" target="_blank" rel="noopener">GitHub</a>
+        <a href="./audit/">5-Min Self-Audit</a>
+        <a href="#top">Back to top &uarr;</a>
+      </span>
     </footer>
   </div>
 
@@ -697,8 +709,8 @@
       <div class="modal-foot">
         <div class="tags" id="modal-tags" style="margin-top:0;"></div>
         <div class="modal-actions">
-          <button type="button" class="btn btn-sm" id="modal-copy-link">Copy Link</button>
-          <a class="btn btn-sm" id="modal-youtube-link" href="https://www.youtube.com/" target="_blank" rel="noopener">Open on YouTube &#8599;</a>
+          <button type="button" class="btn btn-glass btn-sm" id="modal-copy-link">Copy Link</button>
+          <a class="btn btn-glass btn-sm" id="modal-youtube-link" href="https://www.youtube.com/" target="_blank" rel="noopener">Open on YouTube &#8599;</a>
         </div>
       </div>
     </div>

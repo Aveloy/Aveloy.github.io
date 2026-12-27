@@ -529,6 +529,79 @@
     });
   }
 
+  function initMobileNav() {
+    const toggle = document.getElementById("nav-toggle");
+    const drawer = document.getElementById("mobile-nav-drawer");
+    if (!toggle || !drawer) return;
+
+    function setOpen(isOpen, restoreFocus) {
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      toggle.classList.toggle("is-open", isOpen);
+      drawer.hidden = !isOpen;
+      if (!isOpen && restoreFocus) toggle.focus();
+    }
+
+    toggle.addEventListener("click", function () {
+      const isOpen = toggle.getAttribute("aria-expanded") === "true";
+      setOpen(!isOpen, false);
+    });
+
+    drawer.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        setOpen(false, false);
+      });
+    });
+
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !drawer.hidden) {
+        setOpen(false, true);
+      }
+    });
+
+    document.addEventListener("click", function (ev) {
+      if (drawer.hidden) return;
+      if (!drawer.contains(ev.target) && !toggle.contains(ev.target)) {
+        setOpen(false, false);
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860 && !drawer.hidden) {
+        setOpen(false, false);
+      }
+    });
+  }
+
+  function initReveal() {
+    const items = document.querySelectorAll("[data-reveal]");
+    if (!items.length) return;
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || typeof window.IntersectionObserver !== "function") {
+      items.forEach(function (el) {
+        el.classList.add("is-revealed");
+      });
+      return;
+    }
+
+    document.documentElement.classList.add("js-reveal");
+    const observer = new window.IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -40px 0px", threshold: 0.05 }
+    );
+
+    items.forEach(function (el) {
+      observer.observe(el);
+    });
+  }
+
   function initDiscordCopyButtons() {
     const buttons = document.querySelectorAll("[data-copy-discord]");
     buttons.forEach(function (btn) {
@@ -662,7 +735,7 @@
 
       html +=
         '<div class="hood-section"><div class="hood-contract-head"><h4>Interface Contract (Sanitized)</h4>' +
-        (item.snippet ? '<button type="button" class="btn btn-sm" id="copy-interface">Copy Interface</button>' : "") +
+        (item.snippet ? '<button type="button" class="btn btn-glass btn-sm" id="copy-interface">Copy Interface</button>' : "") +
         "</div>";
       if (item.snippet) {
         html +=
@@ -1393,52 +1466,16 @@
     updateQuote();
   }
 
-  /* Subtle progressive scroll reveal */
-  function initScrollReveal() {
-    const targets = document.querySelectorAll("[data-reveal]");
-    if (!targets.length) return;
-    if (
-      !("IntersectionObserver" in window) ||
-      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-    ) {
-      targets.forEach(function (el) {
-        el.classList.add("is-visible");
-      });
-      return;
-    }
-
-    document.documentElement.classList.add("js-reveal");
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -40px 0px", threshold: 0.05 }
-    );
-
-    targets.forEach(function (el) {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92) {
-        el.classList.add("is-visible");
-      } else {
-        observer.observe(el);
-      }
-    });
-  }
-
   /* Expose math helper for deterministic verification */
   window.QueueQuoteMath = { calcRobuxQuote: calcRobuxQuote };
 
   document.addEventListener("DOMContentLoaded", function () {
+    initMobileNav();
+    initReveal();
     initDiscordCopyButtons();
     initShowcases();
     initRescueDiff();
     initServiceTracks();
     initQuoteBuilder();
-    initScrollReveal();
   });
 })();
