@@ -607,6 +607,42 @@
     });
   }
 
+  /* Swap the inline SVG fallback for the uploaded Roblox icon automatically once present in /assets/ */
+  function initLabIcon() {
+    const wrap = document.getElementById("lab-icon-wrap");
+    if (!wrap) return;
+    const candidates = [
+      "./assets/Rubber%20Duck%20Bunker%20-%20Roblox%20Icon.jpg",
+      "./assets/duck-icon.jpg",
+      "./assets/duck-icon.png"
+    ];
+
+    function tryIndex(idx) {
+      if (idx >= candidates.length) return;
+      const probe = new Image();
+      probe.onload = function () {
+        if (probe.naturalWidth > 0) {
+          const img = document.createElement("img");
+          img.className = "lab-icon-img";
+          img.src = candidates[idx];
+          img.alt = "Don't Squeak The Duck game icon";
+          img.width = 56;
+          img.height = 56;
+          wrap.innerHTML = "";
+          wrap.appendChild(img);
+        } else {
+          tryIndex(idx + 1);
+        }
+      };
+      probe.onerror = function () {
+        tryIndex(idx + 1);
+      };
+      probe.src = candidates[idx];
+    }
+
+    tryIndex(0);
+  }
+
   function initDiscordCopyButtons() {
     const buttons = document.querySelectorAll("[data-copy-discord]");
     buttons.forEach(function (btn) {
@@ -1503,6 +1539,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     initMobileNav();
     initReveal();
+    initLabIcon();
     initDiscordCopyButtons();
     initShowcases();
     initRescueDiff();
