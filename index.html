@@ -7,7 +7,7 @@
   <meta name="description" content="Queue — Roblox Luau scripter specializing in integrated gameplay systems, server-validated backend logic, AI-code rescue/debugging, and Discord automation bots." />
   <meta name="theme-color" content="#07080a" />
   <link rel="canonical" href="https://aveloy.github.io/" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=optA3" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=optA2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -155,7 +155,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="./assets/styles.css?v=optA3" />
+  <link rel="stylesheet" href="./assets/styles.css?v=optA2" />
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -287,8 +287,17 @@
 
         <!-- Compact secondary WIP Lab card (keeps focus on paid commissions while crediting personal R&D) -->
         <aside class="lab-strip has-rail" aria-label="Personal work-in-progress prototype">
-          <div class="lab-icon-wrap" id="lab-icon-wrap">
-            <svg class="lab-icon-fallback" viewBox="0 0 64 64" width="56" height="56" role="img" aria-label="Don't Squeak The Duck badge">
+          <div class="lab-icon-wrap" aria-hidden="true">
+            <img
+              class="lab-icon-img"
+              src="./assets/duck-icon.jpg"
+              alt=""
+              width="56"
+              height="56"
+              loading="lazy"
+              onerror="if(!this.dataset.altTried){this.dataset.altTried='1';this.src='./assets/Rubber%20Duck%20Bunker%20-%20Roblox%20Icon.jpg';}else{this.hidden=true;this.nextElementSibling.hidden=false;}"
+            />
+            <svg class="lab-icon-fallback" viewBox="0 0 64 64" width="56" height="56" hidden>
               <defs>
                 <linearGradient id="duck-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#1d1712"/>
@@ -730,7 +739,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./assets/showcases.js?v=optA3"></script>
-  <script src="./assets/app.js?v=optA3"></script>
+  <script src="./assets/showcases.js?v=optA2"></script>
+  <script src="./assets/app.js?v=optA2"></script>
 </body>
 </html>
