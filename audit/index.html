@@ -5,9 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>5-Minute Roblox Exploit &amp; Lag Self-Audit | Queue</title>
   <meta name="description" content="Check six common Roblox exploit, DataStore, code-quality, connection-leak, and multiplayer lag risks in five minutes, then send prioritized findings to Queue's Quote Builder." />
-  <meta name="theme-color" content="#0b0e14" />
+  <meta name="theme-color" content="#07080a" />
   <link rel="canonical" href="https://aveloy.github.io/audit/" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Queue Portfolio" />
@@ -31,28 +36,32 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="container">
-    <header class="audit-header">
-      <nav class="top-nav" aria-label="Primary navigation">
-        <a class="brand-mark" href="../index.html" aria-label="Queue homepage">
-          <svg viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="8" fill="#121722" stroke="#232c3d" stroke-width="3"/>
-            <circle cx="30" cy="30" r="15" fill="none" stroke="#58a6ff" stroke-width="6"/>
-            <path d="M37 37 L49 49" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/>
-          </svg>
-          <span>Queue</span>
-        </a>
-        <div class="nav-links">
-          <a href="../index.html">Home</a>
-          <a href="../index.html#services">Services</a>
-          <a href="../index.html#contact">Quote &amp; Contact</a>
-        </div>
-      </nav>
+  <div class="site-nav-shell">
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a class="brand-mark" href="../index.html" aria-label="Queue homepage">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="12" fill="#07080a" stroke="#262b36" stroke-width="3"/>
+          <circle cx="30" cy="30" r="15" fill="none" stroke="#ff6b2c" stroke-width="6"/>
+          <path d="M37 37 L49 49" stroke="#34d399" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <span>Queue</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#services">Rates</a>
+        <a href="../index.html#contact">Quote &amp; Contact</a>
+      </div>
+      <a class="nav-cta" href="../index.html#contact">Hire / Quote</a>
+    </nav>
+  </div>
 
-      <div class="status"><span class="dot" aria-hidden="true"></span> Free &middot; Private &middot; Runs in Your Browser</div>
+  <div class="container">
+    <header class="hero audit-header">
+      <div class="status"><span class="dot dot-pulse" aria-hidden="true"></span> Free &middot; Private &middot; Runs in Your Browser</div>
       <h1>5-Minute Roblox Exploit &amp; Lag Self-Audit</h1>
-      <p class="lead">Six checks for the build you're working on now. Get a risk score and an ordered fix list you can copy, or send straight to my quote builder.</p>
-      <a class="audit-cta" href="../index.html">&larr; Back to Queue</a>
+      <p class="lead">Six checks for the build you're working on now. Get a live risk score and an ordered fix list you can copy, or send straight to my quote builder.</p>
+      <a class="audit-cta" href="../index.html">&larr; Back to Queue Portfolio</a>
 
       <div class="proof-strip" aria-label="Audit details">
         <div class="proof-item">
@@ -72,6 +81,7 @@
 
     <main id="main">
       <section aria-labelledby="checks-heading">
+        <div class="section-kicker">01 // DIAGNOSTIC CHECKLIST</div>
         <h2 id="checks-heading">Check Your Current Build</h2>
         <p class="sub">Pick the closest answer for each check. "Unsure / Partial" is fine: not knowing where remotes or saves are exposed is worth catching.</p>
 
@@ -139,6 +149,7 @@
       </section>
 
       <section class="audit-results" aria-labelledby="results-heading">
+        <div class="section-kicker">02 // RISK SNAPSHOT</div>
         <div class="audit-score-row">
           <div>
             <h2 id="results-heading">Your Live Risk Snapshot</h2>
@@ -169,8 +180,12 @@
     </main>
 
     <footer>
-      &copy; 2026 Queue &middot; Self-Audit &middot;
-      <a href="../index.html" style="color:var(--accent);">Back to the portfolio</a>
+      <div class="footer-inner">
+        <span>&copy; 2026 Queue &middot; Self-Audit</span>
+        <span class="footer-links">
+          <a href="../index.html">Back to Portfolio</a>
+        </span>
+      </div>
     </footer>
   </div>
 
