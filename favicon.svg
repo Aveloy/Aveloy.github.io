@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Queue">
   <defs>
-    <linearGradient id="q-ring" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#818cf8"/>
+    <linearGradient id="q-grad" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff6b2c"/>
+      <stop offset="52%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#34d399"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#07080b"/>
+  <rect width="64" height="64" rx="14" fill="#07080a"/>
   <rect x="2.5" y="2.5" width="59" height="59" rx="11.5" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
-  <circle cx="30" cy="30" r="15" fill="none" stroke="url(#q-ring)" stroke-width="6"/>
+  <circle cx="30" cy="30" r="15" fill="none" stroke="url(#q-grad)" stroke-width="6"/>
   <path d="M38 38 L49 49" stroke="#34d399" stroke-width="6" stroke-linecap="round"/>
 </svg>

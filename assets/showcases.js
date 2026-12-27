@@ -1,7 +1,7 @@
 /* Structured commission showcase data for Queue (aveloy.github.io).
- * Grounded strictly in verified showcase metadata without fabricated client metrics.
- * Optional `duration` / `date` fields render badges on cards automatically when populated.
- * Optional `snippet` renders a highlighted interface contract in the modal "Under the Hood" tab.
+ * Grounded strictly in verified YouTube showcase metadata without fabricated client metrics.
+ * `thumbFrames` selects the cleanest real YouTube-extracted frames (`1`/`2`/`3` -> maxres/sd/hq fallback).
+ * `thumbPos` / `thumbScale` tightly crop out Roblox Studio toolbars & taskbars to focus on gameplay/UI.
  */
 window.QUEUE_SHOWCASE_FILTERS = [
   "All",
@@ -17,8 +17,11 @@ window.QUEUE_SHOWCASES = [
     id: "economy-infiltration-raids",
     title: "Economy: Infiltration Raids",
     hook: "Server Raid Loop",
-    duration: null,
-    date: null,
+    duration: "1:05",
+    date: "APR 2026",
+    thumbFrames: [1, 3],
+    thumbPos: "50% 54%",
+    thumbScale: 1.24,
     youtubeId: "lL2sJeDQTfg",
     tags: ["Commission", "Economy", "Raid Loop"],
     categories: ["Economy", "Combat & Events", "Backend"],
@@ -64,8 +67,11 @@ window.QUEUE_SHOWCASES = [
     id: "devil-trigger-progression",
     title: "Devil Trigger Transformation Progression",
     hook: "3-Stage State Machine",
-    duration: null,
-    date: null,
+    duration: "0:46",
+    date: "JUN 2026",
+    thumbFrames: [2, 1],
+    thumbPos: "36% 56%",
+    thumbScale: 1.38,
     youtubeId: "QvJXiOPWlfI",
     tags: ["Commission", "Progression", "State System"],
     categories: ["Progression", "Combat & Events"],
@@ -107,11 +113,65 @@ window.QUEUE_SHOWCASES = [
     ].join("\n")
   },
   {
+    id: "skill-stat-tree",
+    title: "Skill & Stat Tree System",
+    hook: "Branching Node Graph",
+    duration: "0:45",
+    date: "APR 2025",
+    thumbFrames: [3, 1],
+    thumbPos: "39% 57%",
+    thumbScale: 1.34,
+    youtubeId: "a45SR0cKKnQ",
+    tags: ["Commission", "Skill Tree", "UI Hookup"],
+    categories: ["Progression", "Backend"],
+    summary:
+      "Data-driven skill and stat tree with prerequisite checks, atomic point spending, and live replicated UI bindings.",
+    clientNote: null,
+    architectureNotes: [
+      "Data-driven node graph defines prerequisites, branch links, point costs, and stat effects outside UI scripts.",
+      "Server validates prerequisite ownership, maximum node rank, and available points atomically on every unlock request.",
+      "UI binds directly to replicated unlock state so node locks, requirements, and active upgrades stay accurate."
+    ],
+    edgeCases: [
+      "Rejects repeated/rapid purchase clicks once points are exhausted or a node reaches its cap to prevent double-spending.",
+      "Blocks unlocking downstream branch nodes if parent prerequisites are missing from server-side player state.",
+      "Guards against malformed or unknown node IDs passed over remote events."
+    ],
+    snippet: [
+      "--!strict",
+      "export type UnlockState = \"Idle\" | \"Validating\" | \"Committed\" | \"Rejected\"",
+      "export type SkillNode = {",
+      "\tid: string,",
+      "\tprerequisites: { string },",
+      "\tmaxRank: number,",
+      "\tpointCost: number,",
+      "}",
+      "local transitions: { [UnlockState]: { [UnlockState]: boolean } } = {",
+      "\tIdle = { Validating = true },",
+      "\tValidating = { Committed = true, Rejected = true },",
+      "\tCommitted = { Idle = true },",
+      "\tRejected = { Idle = true },",
+      "}",
+      "export type SkillTreeService = {",
+      "\tgetNode: (nodeId: string) -> SkillNode?,",
+      "\trequestUnlock: (player: Player, nodeId: string) -> (boolean, string),",
+      "\tgetRank: (player: Player, nodeId: string) -> number,",
+      "}",
+      "local function canTransition(from: UnlockState, to: UnlockState): boolean",
+      "\treturn transitions[from][to] == true",
+      "end",
+      "return { canTransition = canTransition }"
+    ].join("\n")
+  },
+  {
     id: "mission-quest-system",
     title: "Mission & Quest System (PC + Mobile)",
     hook: "PC + Mobile Quests",
-    duration: null,
-    date: null,
+    duration: "0:57",
+    date: "MAY 2025",
+    thumbFrames: [3, 2],
+    thumbPos: "20% 34%",
+    thumbScale: 1.65,
     youtubeId: "R35yWzhnP14",
     tags: ["Commission", "Missions", "Mobile UI"],
     categories: ["Progression", "Mobile UI"],
@@ -160,8 +220,11 @@ window.QUEUE_SHOWCASES = [
     id: "progression-system-revised",
     title: "Progression System (Revised)",
     hook: "Modular Tier Backend",
-    duration: null,
-    date: null,
+    duration: "0:39",
+    date: "APR 2025",
+    thumbFrames: [1, 2],
+    thumbPos: "36% 54%",
+    thumbScale: 1.36,
     youtubeId: "6HZ-xNRvZ6k",
     tags: ["Commission", "Progression", "Backend"],
     categories: ["Progression", "Backend"],
@@ -205,59 +268,14 @@ window.QUEUE_SHOWCASES = [
     ].join("\n")
   },
   {
-    id: "skill-stat-tree",
-    title: "Skill & Stat Tree System",
-    hook: "Branching Node Graph",
-    duration: null,
-    date: null,
-    youtubeId: "a45SR0cKKnQ",
-    tags: ["Commission", "Skill Tree", "UI Hookup"],
-    categories: ["Progression", "Backend"],
-    summary:
-      "Data-driven skill and stat tree with prerequisite checks, atomic point spending, and live replicated UI bindings.",
-    clientNote: null,
-    architectureNotes: [
-      "Data-driven node graph defines prerequisites, branch links, point costs, and stat effects outside UI scripts.",
-      "Server validates prerequisite ownership, maximum node rank, and available points atomically on every unlock request.",
-      "UI binds directly to replicated unlock state so node locks, requirements, and active upgrades stay accurate."
-    ],
-    edgeCases: [
-      "Rejects repeated/rapid purchase clicks once points are exhausted or a node reaches its cap to prevent double-spending.",
-      "Blocks unlocking downstream branch nodes if parent prerequisites are missing from server-side player state.",
-      "Guards against malformed or unknown node IDs passed over remote events."
-    ],
-    snippet: [
-      "--!strict",
-      "export type UnlockState = \"Idle\" | \"Validating\" | \"Committed\" | \"Rejected\"",
-      "export type SkillNode = {",
-      "\tid: string,",
-      "\tprerequisites: { string },",
-      "\tmaxRank: number,",
-      "\tpointCost: number,",
-      "}",
-      "local transitions: { [UnlockState]: { [UnlockState]: boolean } } = {",
-      "\tIdle = { Validating = true },",
-      "\tValidating = { Committed = true, Rejected = true },",
-      "\tCommitted = { Idle = true },",
-      "\tRejected = { Idle = true },",
-      "}",
-      "export type SkillTreeService = {",
-      "\tgetNode: (nodeId: string) -> SkillNode?,",
-      "\trequestUnlock: (player: Player, nodeId: string) -> (boolean, string),",
-      "\tgetRank: (player: Player, nodeId: string) -> number,",
-      "}",
-      "local function canTransition(from: UnlockState, to: UnlockState): boolean",
-      "\treturn transitions[from][to] == true",
-      "end",
-      "return { canTransition = canTransition }"
-    ].join("\n")
-  },
-  {
     id: "shinobi-gauntlet-event",
     title: "Shinobi Mock Battle / Gauntlet Event",
     hook: "Wave Arena Controller",
     duration: null,
     date: null,
+    thumbFrames: null,
+    thumbPos: "50% 50%",
+    thumbScale: 1.04,
     youtubeId: "GIZFRjSojWA",
     tags: ["Commission", "Event System", "Scripting Only"],
     categories: ["Combat & Events", "Backend"],

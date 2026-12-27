@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>5-Minute Roblox Exploit &amp; Lag Self-Audit | Queue</title>
   <meta name="description" content="Check six common Roblox exploit, DataStore, code-quality, connection-leak, and multiplayer lag risks in five minutes, then send prioritized findings to Queue's Quote Builder." />
-  <meta name="theme-color" content="#07080b" />
+  <meta name="theme-color" content="#07080a" />
   <link rel="canonical" href="https://aveloy.github.io/audit/" />
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=style2" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=optA" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -29,7 +29,7 @@
   <meta name="twitter:image" content="https://aveloy.github.io/og-image.png" />
   <meta name="twitter:image:alt" content="Queue — 5-Minute Roblox Exploit and Lag Self-Audit" />
 
-  <link rel="stylesheet" href="../assets/styles.css?v=style2" />
+  <link rel="stylesheet" href="../assets/styles.css?v=optA" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,11 +41,12 @@
         <svg viewBox="0 0 64 64" aria-hidden="true">
           <defs>
             <linearGradient id="audit-q-ring" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#38bdf8"/>
-              <stop offset="100%" stop-color="#818cf8"/>
+              <stop offset="0%" stop-color="#ff6b2c"/>
+              <stop offset="52%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#34d399"/>
             </linearGradient>
           </defs>
-          <rect width="64" height="64" rx="14" fill="#0b0d14" stroke="rgba(255,255,255,0.14)" stroke-width="3"/>
+          <rect width="64" height="64" rx="14" fill="#090a0e" stroke="rgba(255,255,255,0.14)" stroke-width="3"/>
           <circle cx="30" cy="30" r="15" fill="none" stroke="url(#audit-q-ring)" stroke-width="6"/>
           <path d="M38 38 L49 49" stroke="#34d399" stroke-width="6" stroke-linecap="round"/>
         </svg>
@@ -70,7 +71,7 @@
         </div>
       </div>
 
-      <div class="proof-strip proof-strip-3" aria-label="Audit details">
+      <div class="proof-strip proof-strip-3 has-rail" aria-label="Audit details">
         <div class="proof-item">
           <span class="proof-kicker">01 // COVERAGE</span>
           <span class="proof-value">6 focused checks</span>
@@ -158,7 +159,7 @@
         </form>
       </section>
 
-      <section class="audit-results" aria-labelledby="results-heading">
+      <section class="audit-results has-rail" aria-labelledby="results-heading">
         <div class="audit-score-row">
           <div>
             <span class="section-kicker">LIVE RESULTS</span>
@@ -198,6 +199,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../assets/audit.js?v=style2"></script>
+  <script src="../assets/audit.js?v=optA"></script>
 </body>
 </html>

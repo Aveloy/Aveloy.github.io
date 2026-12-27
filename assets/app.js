@@ -598,7 +598,12 @@
     );
 
     items.forEach(function (el) {
-      observer.observe(el);
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.94) {
+        el.classList.add("is-revealed");
+      } else {
+        observer.observe(el);
+      }
     });
   }
 
@@ -627,6 +632,20 @@
     });
   }
 
+  /* Build prioritized real-frame YouTube thumbnail fallback list */
+  function buildThumbVariants(item) {
+    const list = [];
+    if (Array.isArray(item.thumbFrames) && item.thumbFrames.length) {
+      item.thumbFrames.forEach(function (f) {
+        list.push("maxres" + f + ".jpg");
+        list.push("sd" + f + ".jpg");
+        list.push("hq" + f + ".jpg");
+      });
+    }
+    list.push("maxresdefault.jpg", "sddefault.jpg", "hqdefault.jpg");
+    return list;
+  }
+
   /* Showcases, Filter Pills & Accessible Modal */
   function initShowcases() {
     const showcases = Array.isArray(window.QUEUE_SHOWCASES) ? window.QUEUE_SHOWCASES : [];
@@ -652,7 +671,6 @@
     const modalYoutubeLink = document.getElementById("modal-youtube-link");
     const modalCopyLink = document.getElementById("modal-copy-link");
     const modalTags = document.getElementById("modal-tags");
-    const thumbnailVariants = ["maxresdefault.jpg", "sddefault.jpg", "hqdefault.jpg"];
 
     if (!grid || !filterContainer || !modalBackdrop || !modalDialog) return;
 
@@ -912,12 +930,13 @@
     }
 
     function useNextThumbnail(img) {
+      const variants = (img.getAttribute("data-variants") || "").split(",").filter(Boolean);
       const currentIndex = Number(img.getAttribute("data-thumbnail-index")) || 0;
       const nextIndex = currentIndex + 1;
       const youtubeId = img.getAttribute("data-youtube-id");
-      if (!youtubeId || nextIndex >= thumbnailVariants.length) return;
+      if (!youtubeId || nextIndex >= variants.length) return;
       img.setAttribute("data-thumbnail-index", String(nextIndex));
-      img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(youtubeId) + "/" + thumbnailVariants[nextIndex];
+      img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(youtubeId) + "/" + variants[nextIndex];
     }
 
     function bindThumbnailFallback(img) {
@@ -969,6 +988,12 @@
           const metaHtml = metaParts.length
             ? '<span class="thumb-meta">' + escapeHtml(metaParts.join(" · ")) + "</span>"
             : "";
+          const variants = buildThumbVariants(item);
+          const pos = item.thumbPos || "50% 50%";
+          const scale = typeof item.thumbScale === "number" ? item.thumbScale : 1;
+          const imgStyle =
+            "--thumb-pos:" + escapeHtml(pos) + ";--thumb-scale:" + String(scale) + ";";
+
           return (
             '<button type="button" class="card showcase-card" data-showcase-id="' +
             escapeHtml(item.id) +
@@ -978,11 +1003,17 @@
             '<div class="thumb-wrap">' +
             '<img src="https://i.ytimg.com/vi/' +
             escapeHtml(item.youtubeId) +
-            '/maxresdefault.jpg" data-youtube-id="' +
+            "/" +
+            escapeHtml(variants[0]) +
+            '" data-youtube-id="' +
             escapeHtml(item.youtubeId) +
-            '" data-thumbnail-index="0" alt="' +
+            '" data-variants="' +
+            escapeHtml(variants.join(",")) +
+            '" data-thumbnail-index="0" style="' +
+            imgStyle +
+            '" alt="' +
             escapeHtml(item.title) +
-            ' showcase thumbnail" loading="lazy" width="1280" height="720" />' +
+            ' gameplay showcase frame" loading="lazy" width="1280" height="720" />' +
             hookHtml +
             metaHtml +
             '<span class="play-badge">&#9654; Demo &amp; Notes</span>' +
