@@ -38,6 +38,10 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   background: var(--bg);
@@ -45,11 +49,12 @@ html {
 
 body {
   position: relative;
+  min-height: 100vh;
   font-family: var(--sans);
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
   line-height: 1.58;
-  padding: 0 20px 88px;
+  padding: 14px 20px 88px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -67,14 +72,14 @@ body.modal-open {
 .ambient-backdrop {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   background-color: var(--bg);
   background-image:
-    radial-gradient(58% 42% at 24% -6%, rgba(255, 107, 44, 0.11), transparent 70%),
-    radial-gradient(44% 38% at 78% 6%, rgba(52, 211, 153, 0.06), transparent 72%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    radial-gradient(58% 42% at 24% -6%, rgba(255, 107, 44, 0.12), transparent 70%),
+    radial-gradient(44% 38% at 78% 6%, rgba(52, 211, 153, 0.065), transparent 72%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
 }
 
@@ -82,7 +87,7 @@ body.modal-open {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 0%, rgba(7, 8, 10, 0.42) 55%, var(--bg) 100%);
+  background: linear-gradient(180deg, transparent 0%, rgba(7, 8, 10, 0.25) 65%, rgba(7, 8, 10, 0.72) 100%);
 }
 
 a {
@@ -138,6 +143,8 @@ button {
 }
 
 .container {
+  position: relative;
+  z-index: 1;
   max-width: 1120px;
   margin: 0 auto;
 }
@@ -175,7 +182,7 @@ button {
   top: 14px;
   z-index: 90;
   max-width: 1120px;
-  margin: 14px auto 0;
+  margin: 0 auto;
 }
 
 .top-nav {
@@ -2318,7 +2325,6 @@ footer {
 @media (max-width: 860px) {
   .nav-shell {
     top: 10px;
-    margin-top: 10px;
   }
 
   .top-nav {
@@ -2370,7 +2376,7 @@ footer {
 
 @media (max-width: 600px) {
   body {
-    padding: 0 14px 68px;
+    padding: 10px 14px 68px;
   }
 
   header.hero {
