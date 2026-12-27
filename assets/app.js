@@ -887,6 +887,15 @@
               return '<span class="tag">' + escapeHtml(t) + "</span>";
             })
             .join("");
+          const hookHtml = item.hook
+            ? '<span class="thumb-hook">' + escapeHtml(item.hook) + "</span>"
+            : "";
+          const metaParts = [];
+          if (item.date) metaParts.push(item.date);
+          if (item.duration) metaParts.push(item.duration);
+          const metaHtml = metaParts.length
+            ? '<span class="thumb-meta">' + escapeHtml(metaParts.join(" · ")) + "</span>"
+            : "";
           return (
             '<button type="button" class="card showcase-card" data-showcase-id="' +
             escapeHtml(item.id) +
@@ -901,6 +910,8 @@
             '" data-thumbnail-index="0" alt="' +
             escapeHtml(item.title) +
             ' showcase thumbnail" loading="lazy" width="1280" height="720" />' +
+            hookHtml +
+            metaHtml +
             '<span class="play-badge">&#9654; Demo &amp; Notes</span>' +
             "</div>" +
             '<div class="pad">' +

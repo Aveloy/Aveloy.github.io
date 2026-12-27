@@ -1,6 +1,7 @@
 /* Structured commission showcase data for Queue (aveloy.github.io).
  * Grounded strictly in verified showcase metadata without fabricated client metrics.
- * Optional `snippet` property renders a code block in the modal "Under the Hood" tab when provided.
+ * Optional `duration` / `date` fields render badges on cards automatically when populated.
+ * Optional `snippet` renders a highlighted interface contract in the modal "Under the Hood" tab.
  */
 window.QUEUE_SHOWCASE_FILTERS = [
   "All",
@@ -15,11 +16,14 @@ window.QUEUE_SHOWCASES = [
   {
     id: "economy-infiltration-raids",
     title: "Economy: Infiltration Raids",
+    hook: "Server Raid Loop",
+    duration: null,
+    date: null,
     youtubeId: "lL2sJeDQTfg",
     tags: ["Commission", "Economy", "Raid Loop"],
     categories: ["Economy", "Combat & Events", "Backend"],
     summary:
-      "Commissioned infiltration raid loop with server-run objectives and economy rewards.",
+      "Infiltration raid loop with server-run objective phases, disconnect cleanup, and validated economy payouts.",
     clientNote: null,
     architectureNotes: [
       "Server-owned raid state machine coordinates raid entry, active objective flow, completion, and reset phases.",
@@ -59,11 +63,14 @@ window.QUEUE_SHOWCASES = [
   {
     id: "devil-trigger-progression",
     title: "Devil Trigger Transformation Progression",
+    hook: "3-Stage State Machine",
+    duration: null,
+    date: null,
     youtubeId: "QvJXiOPWlfI",
     tags: ["Commission", "Progression", "State System"],
     categories: ["Progression", "Combat & Events"],
     summary:
-      "Multi-stage transformation system moving from Base to Devil Trigger and Sin Devil Trigger forms.",
+      "Base, Devil Trigger, and Sin Devil Trigger forms driven by a server-validated state machine with safe respawn cleanup.",
     clientNote: null,
     architectureNotes: [
       "Explicit finite-state progression governs legal transitions across Base, Devil Trigger, and Sin Devil Trigger forms.",
@@ -102,11 +109,14 @@ window.QUEUE_SHOWCASES = [
   {
     id: "mission-quest-system",
     title: "Mission & Quest System (PC + Mobile)",
+    hook: "PC + Mobile Quests",
+    duration: null,
+    date: null,
     youtubeId: "R35yWzhnP14",
     tags: ["Commission", "Missions", "Mobile UI"],
     categories: ["Progression", "Mobile UI"],
     summary:
-      "Quest system with Recon, Delivery, and Bounty mission types, wired up for PC and mobile UI.",
+      "Recon, Delivery, and Bounty mission runner with server-checked completion and touch-safe PC/mobile UI hookups.",
     clientNote: null,
     architectureNotes: [
       "Unified mission runner handles distinct objective templates (Recon, Delivery, Bounty) through shared lifecycle hooks.",
@@ -149,11 +159,14 @@ window.QUEUE_SHOWCASES = [
   {
     id: "progression-system-revised",
     title: "Progression System (Revised)",
+    hook: "Modular Tier Backend",
+    duration: null,
+    date: null,
     youtubeId: "6HZ-xNRvZ6k",
     tags: ["Commission", "Progression", "Backend"],
     categories: ["Progression", "Backend"],
     summary:
-      "Revised progression system with tiered advancement split into clean config and server modules.",
+      "Refactored advancement backend separating tier config, spillover math, and server-only replication snapshots.",
     clientNote: null,
     architectureNotes: [
       "Refactored monolithic advancement logic into modular configuration and server service layers for easier maintenance.",
@@ -194,11 +207,14 @@ window.QUEUE_SHOWCASES = [
   {
     id: "skill-stat-tree",
     title: "Skill & Stat Tree System",
+    hook: "Branching Node Graph",
+    duration: null,
+    date: null,
     youtubeId: "a45SR0cKKnQ",
     tags: ["Commission", "Skill Tree", "UI Hookup"],
     categories: ["Progression", "Backend"],
     summary:
-      "Skill and stat tree with branching upgrades, point costs, and server-checked unlocks.",
+      "Data-driven skill and stat tree with prerequisite checks, atomic point spending, and live replicated UI bindings.",
     clientNote: null,
     architectureNotes: [
       "Data-driven node graph defines prerequisites, branch links, point costs, and stat effects outside UI scripts.",
@@ -239,11 +255,14 @@ window.QUEUE_SHOWCASES = [
   {
     id: "shinobi-gauntlet-event",
     title: "Shinobi Mock Battle / Gauntlet Event",
+    hook: "Wave Arena Controller",
+    duration: null,
+    date: null,
     youtubeId: "GIZFRjSojWA",
     tags: ["Commission", "Event System", "Scripting Only"],
     categories: ["Combat & Events", "Backend"],
     summary:
-      "Event scripting for a gauntlet battle flow: rounds, spawns, and match cleanup (map by client).",
+      "Round-based gauntlet event controller managing joins, spawns, eliminations, and leak-free resets (map by client).",
     clientNote: "Map provided by client; scripting scope only.",
     architectureNotes: [
       "Dedicated event controller sequences arena state, round/wave progression, and match teardown independently of map geometry.",
